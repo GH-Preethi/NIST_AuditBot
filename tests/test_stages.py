@@ -1,0 +1,123 @@
+import json
+from types import SimpleNamespace
+
+from pqcmigrate import discover, llm
+from pqcmigrate.discover import CryptoLineClassifier, rule_label, scan_tree, to_cbom
+from pqcmigrate.govern import ApprovalQueue, AuditLog
+from pqcmigrate.migrate import build_plan
+from pqcmigrate.migration_time import MigrationTimeModel
+from pqcmigrate.pipeline import run
+from pqcmigrate.score import Asset, ThreatTimeline, rank_assets
+from pqcmigrate.synth import make_assets, make_line_corpus
+
+
+def test_rules():
+    assert rule_label("KexAlgorithms diffie-hellman-group14-sha256") == "DH"
+    assert rule_label("ssl_ecdh_curve X25519MLKEM768;") == "SAFE"
+    assert rule_label("key = rsa.generate_private_key(65537, 2048)") == "RSA"
+    assert rule_label("for x in items: total += x") is None
+
+
+def test_classifier_generalises_to_held_out_phrasing():
+    clf = CryptoLineClassifier().fit(*make_line_corpus(150, seed=1))
+    lines, labels = make_line_corpus(40, seed=2, held_out=True)
+    acc = sum(p == t for (p, _), t in zip(clf.predict(lines), labels)) / len(labels)
+    assert acc > 0.7
+
+
+def test_scan_and_cbom(tmp_path):
+    (tmp_path / "vpn").mkdir()
+    (tmp_path / "vpn" / "cfg.conf").write_text("KexAlgorithms diffie-hellman-group14-sha256\nname = vpn\n")
+    f = scan_tree(tmp_path)
+    assert len(f) == 1 and f[0].asset == "vpn" and f[0].label == "DH"
+    cbom = to_cbom(f)
+    assert cbom["components"][0]["name"] == "DH"
+
+
+def test_certificate_scan(tmp_path):
+    import datetime
+
+    from cryptography import x509
+    from cryptography.hazmat.primitives import hashes, serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    from cryptography.x509.oid import NameOID
+
+    key = ec.generate_private_key(ec.SECP256R1())
+    name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "test")])
+    now = datetime.datetime.now(datetime.timezone.utc)
+    cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
+            .serial_number(1).not_valid_before(now).not_valid_after(now + datetime.timedelta(days=1))
+            .sign(key, hashes.SHA256()))
+    (tmp_path / "pki").mkdir()
+    (tmp_path / "pki" / "ca.pem").write_bytes(cert.public_bytes(serialization.Encoding.PEM))
+    f = scan_tree(tmp_path)
+    assert f[0].method == "cert" and f[0].algorithm == "ECDSA"
+
+
+def test_migration_model_beats_baseline():
+    m = MigrationTimeModel().fit(make_assets(400, seed=3))
+    ev = m.evaluate(make_assets(100, seed=4))
+    assert ev["mae_model_years"] < ev["mae_baseline_years"]
+
+
+def test_plan_puts_key_exchange_first_and_respects_capacity():
+    recs = {a.name: a for a in make_assets(30, seed=5)}
+    y = {n: (1.0, 2.0) for n in recs}
+    scores = rank_assets([Asset(n, ["RSA"], r.shelf_life_years, 2.0, usage=r.usage) for n, r in recs.items()],
+                         ThreatTimeline(seed=1))
+    plan = build_plan(scores, recs, y, now=2027.0, capacity=2)
+    first_p2 = min(a.start for a in plan if a.phase == 2)
+    assert sum(a.start == 2027.0 for a in plan) <= 2
+    for a in plan:
+        if a.phase == 2:
+            p1 = [b for b in plan if b.asset == a.asset and b.phase == 1]
+            assert not p1 or a.start >= p1[0].finish_p50
+    assert any(a.phase == 1 for a in plan if a.start < first_p2 + 1e-9)
+
+
+def test_governance_requires_reviewer_and_log_is_tamper_evident(tmp_path):
+    recs = {a.name: a for a in make_assets(5, seed=6)}
+    scores = rank_assets([Asset(n, ["RSA"], 30, 2, usage=r.usage) for n, r in recs.items()], ThreatTimeline(seed=1))
+    plan = build_plan(scores, recs, {n: (1, 2) for n in recs}, 2027.0, evidence={n: "RSA (llm)" for n in recs})
+    log = AuditLog(tmp_path / "a.jsonl")
+    q = ApprovalQueue(plan, log)
+    assert q.executable() == []
+    assert q.bulk_approve("alice", 0.0) == []  # LLM-only evidence is never bulk-approved
+    try:
+        q.decide(plan[0].id, "", True)
+        assert False
+    except ValueError:
+        pass
+    q.decide(plan[0].id, "alice", True, "checked")
+    assert len(q.executable()) == 1
+    assert AuditLog.verify(tmp_path / "a.jsonl")
+    lines = (tmp_path / "a.jsonl").read_text().splitlines()
+    rec = json.loads(lines[0]); rec["data"]["priority"] = 0
+    lines[0] = json.dumps(rec)
+    (tmp_path / "a.jsonl").write_text("\n".join(lines) + "\n")
+    assert not AuditLog.verify(tmp_path / "a.jsonl")
+
+
+def test_llm_reviewer_parses_structured_output(monkeypatch):
+    class FakeMessages:
+        def create(self, **kw):
+            assert kw["model"] == "claude-opus-5-5"
+            assert "untrusted" in kw["system"]
+            body = {"results": [{"id": 0, "label": "RSA", "confidence": 0.9},
+                                {"id": 1, "label": "none", "confidence": 0.8}]}
+            return SimpleNamespace(stop_reason="end_turn",
+                                   content=[SimpleNamespace(type="text", text=json.dumps(body))])
+    rv = llm.ClaudeReviewer.__new__(llm.ClaudeReviewer)
+    rv.client = SimpleNamespace(beta=SimpleNamespace(messages=FakeMessages()))
+    rv.batch_size, rv.effort, rv.calls = 60, "low", 0
+    out = list(rv.classify([("a", "a/x:1", "new RSACryptoServiceProvider(2048)"), ("a", "a/x:2", "x = 1")]))
+    assert out[0][3] == "RSA" and out[1][3] == "none" and rv.calls == 1
+
+
+def test_end_to_end(tmp_path):
+    res = run(tmp_path / "out", n_assets=40, seed=1)
+    m = res["metrics"]
+    assert m["ranking"]["precision_at_k_ai"] >= m["ranking"]["precision_at_k_random"]
+    for f in ("cbom.json", "scores.csv", "migration_plan.csv", "model_card.json", "report.md"):
+        assert (tmp_path / "out" / f).exists()
+    assert AuditLog.verify(tmp_path / "out" / "audit_log.jsonl")

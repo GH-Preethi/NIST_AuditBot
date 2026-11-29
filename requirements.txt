@@ -1,0 +1,6 @@
+numpy>=2.0
+scipy>=1.11
+scikit-learn>=1.5
+cryptography>=42
+anthropic>=2.0  # only for --llm
+pytest

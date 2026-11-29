@@ -1,0 +1,12 @@
+return render(request, 'sensor.html')
+priv = RSA.importKey(open('portal.key').read())
+new RSACryptoServiceProvider(2048)
+sensor_exchange = MarketExchange('NYSE')
+return render(request, 'ledger.html')
+signal.signal(SIGTERM, handler)
+return render(request, 'agent.html')
+make_rsa_pair(sensor, 1024)
+priv = RSA.importKey(open('relay.key').read())
+signal.signal(SIGTERM, handler)
+ledger_exchange = MarketExchange('NYSE')
+handshake_count += 1

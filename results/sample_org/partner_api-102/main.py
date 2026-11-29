@@ -1,0 +1,16 @@
+crypto.createDiffieHellman(3072)
+primary_key = models.AutoField()
+ECKeyPair vault = curve25519_keypair()
+handshake_count += 1
+make_rsa_pair(portal, 1024)
+hr = nacl.signing.SigningKey.generate()  # ed25519
+sensor_exchange = MarketExchange('NYSE')
+ledger_exchange = MarketExchange('NYSE')
+ECKeyPair agent = curve25519_keypair()
+make_rsa_pair(hr, 4096)
+billing_exchange = MarketExchange('NYSE')
+relay_exchange = MarketExchange('NYSE')
+return render(request, 'agent.html')
+return render(request, 'portal.html')
+sensor_exchange = MarketExchange('NYSE')
+primary_key = models.AutoField()

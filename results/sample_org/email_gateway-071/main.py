@@ -1,0 +1,16 @@
+primary_key = models.AutoField()
+handshake_count += 1
+primary_key = models.AutoField()
+new RSACryptoServiceProvider(1024)
+primary_key = models.AutoField()
+signal.signal(SIGTERM, handler)
+signal.signal(SIGTERM, handler)
+signal.signal(SIGTERM, handler)
+agent_exchange = MarketExchange('NYSE')
+relay = ECDSA.generate(curve='secp384r1')
+priv = RSA.importKey(open('agent.key').read())
+signal.signal(SIGTERM, handler)
+priv = RSA.importKey(open('portal.key').read())
+handshake_count += 1
+priv = RSA.importKey(open('portal.key').read())
+primary_key = models.AutoField()

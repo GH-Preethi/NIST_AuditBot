@@ -1,0 +1,182 @@
+{
+  "name": "AI-assisted post-quantum migration model",
+  "intended_use": "Decision support for prioritising PQC migration. Not an autonomous change agent.",
+  "out_of_scope": [
+    "Protecting data already harvested",
+    "Proving absence of vulnerable crypto",
+    "Choosing algorithms outside NIST FIPS 203/204/205"
+  ],
+  "ai_rmf": {
+    "GOVERN": [
+      "Named human approves every action (ApprovalQueue)",
+      "Hash-chained audit log of AI outputs and human decisions",
+      "LLM findings cannot be bulk-approved"
+    ],
+    "MAP": [
+      "Context: HNDL threat to public-key crypto; Mosca x + y > z",
+      "Known limits: synthetic training data; threat timeline is expert opinion",
+      "Impact of errors: missed asset = unmanaged exposure; false alarm = wasted effort"
+    ],
+    "MEASURE": {
+      "discovery_classifier_heldout_accuracy": 0.817,
+      "discovery_rules_only": {
+        "precision": 1.0,
+        "recall": 0.617,
+        "f1": 0.763,
+        "tp": 330,
+        "fp": 0,
+        "fn": 205
+      },
+      "discovery_rules_plus_ml": {
+        "precision": 1.0,
+        "recall": 0.879,
+        "f1": 0.935,
+        "tp": 470,
+        "fp": 0,
+        "fn": 65
+      },
+      "discovery_rules_plus_ml_plus_claude": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "tp": 535,
+        "fp": 0,
+        "fn": 0
+      },
+      "migration_time": {
+        "mae_model_years": 0.987,
+        "mae_baseline_years": 2.034,
+        "p90_coverage": 0.855
+      },
+      "migration_time_top_drivers": [
+        [
+          "n_dependencies",
+          0.147
+        ],
+        [
+          "crypto_call_sites",
+          0.144
+        ],
+        [
+          "log_loc_k",
+          0.126
+        ],
+        [
+          "legacy",
+          0.118
+        ],
+        [
+          "team_pqc_skill",
+          0.111
+        ]
+      ],
+      "ranking": {
+        "truly_exposed_assets": 36,
+        "k": 36,
+        "precision_at_k_ai": 0.944,
+        "precision_at_k_shelf_life_only": 0.694,
+        "precision_at_k_random": 0.298,
+        "spearman_ai": 0.968,
+        "spearman_shelf_life_only": 0.393
+      },
+      "plan": {
+        "actions": 107,
+        "phase1_by_2030": {
+          "ok": 2,
+          "at_risk": 2,
+          "miss": 71
+        },
+        "phase2_by_2035": {
+          "ok": 0,
+          "at_risk": 0,
+          "miss": 32
+        },
+        "parallel_capacity": 3,
+        "retention_flags": 28
+      },
+      "capacity_sweep": {
+        "3": {
+          "actions": 107,
+          "phase1_by_2030": {
+            "ok": 2,
+            "at_risk": 2,
+            "miss": 71
+          },
+          "phase2_by_2035": {
+            "ok": 0,
+            "at_risk": 0,
+            "miss": 32
+          }
+        },
+        "10": {
+          "actions": 107,
+          "phase1_by_2030": {
+            "ok": 5,
+            "at_risk": 4,
+            "miss": 66
+          },
+          "phase2_by_2035": {
+            "ok": 0,
+            "at_risk": 0,
+            "miss": 32
+          }
+        },
+        "25": {
+          "actions": 107,
+          "phase1_by_2030": {
+            "ok": 9,
+            "at_risk": 9,
+            "miss": 57
+          },
+          "phase2_by_2035": {
+            "ok": 0,
+            "at_risk": 3,
+            "miss": 29
+          }
+        },
+        "50": {
+          "actions": 107,
+          "phase1_by_2030": {
+            "ok": 19,
+            "at_risk": 19,
+            "miss": 37
+          },
+          "phase2_by_2035": {
+            "ok": 29,
+            "at_risk": 3,
+            "miss": 0
+          }
+        },
+        "1000": {
+          "actions": 107,
+          "phase1_by_2030": {
+            "ok": 32,
+            "at_risk": 22,
+            "miss": 21
+          },
+          "phase2_by_2035": {
+            "ok": 29,
+            "at_risk": 3,
+            "miss": 0
+          }
+        }
+      },
+      "threat_timeline_median_years": 13.1,
+      "llm_review_calls": 18,
+      "llm_briefs": 10
+    },
+    "MANAGE": [
+      "Conservative P90 migration estimate used for scoring",
+      "Low-confidence classifier output routed to LLM or human",
+      "Re-run continuously; threat timeline is a swappable input",
+      "Crypto-agility: targets are config, not code"
+    ]
+  },
+  "config": {
+    "n_assets": 120,
+    "seed": 42,
+    "use_llm": true,
+    "capacity": 3,
+    "now": 2026.9
+  }
+}

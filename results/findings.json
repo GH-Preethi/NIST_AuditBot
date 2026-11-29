@@ -1,0 +1,6702 @@
+[
+  {
+    "asset": "backup_archive-005",
+    "location": "backup_archive-005/main.py:3",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-005",
+    "location": "backup_archive-005/main.py:7",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-005",
+    "location": "backup_archive-005/main.py:9",
+    "snippet": "shared = kyber768.decaps(portal, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-006",
+    "location": "backup_archive-006/main.py:4",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-006",
+    "location": "backup_archive-006/main.py:5",
+    "snippet": "hr_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-006",
+    "location": "backup_archive-006/main.py:6",
+    "snippet": "make_rsa_pair(portal, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.544
+  },
+  {
+    "asset": "backup_archive-013",
+    "location": "backup_archive-013/main.py:7",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-013",
+    "location": "backup_archive-013/main.py:11",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-013",
+    "location": "backup_archive-013/main.py:12",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-013",
+    "location": "backup_archive-013/main.py:18",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-013",
+    "location": "backup_archive-013/main.py:21",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-026",
+    "location": "backup_archive-026/main.py:2",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-026",
+    "location": "backup_archive-026/main.py:3",
+    "snippet": "priv = RSA.importKey(open('portal.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-026",
+    "location": "backup_archive-026/main.py:11",
+    "snippet": "make_rsa_pair(sensor, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.561
+  },
+  {
+    "asset": "backup_archive-026",
+    "location": "backup_archive-026/main.py:17",
+    "snippet": "make_rsa_pair(sensor, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.561
+  },
+  {
+    "asset": "backup_archive-028",
+    "location": "backup_archive-028/main.py:5",
+    "snippet": "ledger_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-032",
+    "location": "backup_archive-032/main.py:9",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-032",
+    "location": "backup_archive-032/main.py:11",
+    "snippet": "make_rsa_pair(agent, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.575
+  },
+  {
+    "asset": "backup_archive-032",
+    "location": "backup_archive-032/main.py:12",
+    "snippet": "make_rsa_pair(billing, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.621
+  },
+  {
+    "asset": "backup_archive-032",
+    "location": "backup_archive-032/main.py:13",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-032",
+    "location": "backup_archive-032/main.py:14",
+    "snippet": "priv = RSA.importKey(open('portal.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-035",
+    "location": "backup_archive-035/main.py:3",
+    "snippet": "make_rsa_pair(vault, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.538
+  },
+  {
+    "asset": "backup_archive-035",
+    "location": "backup_archive-035/main.py:6",
+    "snippet": "vault_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-035",
+    "location": "backup_archive-035/main.py:7",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-035",
+    "location": "backup_archive-035/main.py:11",
+    "snippet": "make_rsa_pair(ledger, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.485
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:8",
+    "snippet": "make_rsa_pair(agent, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.509
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:9",
+    "snippet": "make_rsa_pair(sensor, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.547
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:11",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:17",
+    "snippet": "vault_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:18",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:23",
+    "snippet": "make_rsa_pair(portal, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.544
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:25",
+    "snippet": "priv = RSA.importKey(open('sensor.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-054",
+    "location": "backup_archive-054/main.py:9",
+    "snippet": "priv = RSA.importKey(open('agent.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-054",
+    "location": "backup_archive-054/main.py:10",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-060",
+    "location": "backup_archive-060/main.py:4",
+    "snippet": "priv = RSA.importKey(open('vault.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-060",
+    "location": "backup_archive-060/main.py:5",
+    "snippet": "make_rsa_pair(relay, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.497
+  },
+  {
+    "asset": "backup_archive-060",
+    "location": "backup_archive-060/main.py:12",
+    "snippet": "make_rsa_pair(vault, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.538
+  },
+  {
+    "asset": "backup_archive-060",
+    "location": "backup_archive-060/main.py:15",
+    "snippet": "make_rsa_pair(portal, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.552
+  },
+  {
+    "asset": "backup_archive-060",
+    "location": "backup_archive-060/main.py:16",
+    "snippet": "ledger_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-060",
+    "location": "backup_archive-060/main.py:17",
+    "snippet": "make_rsa_pair(relay, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.497
+  },
+  {
+    "asset": "backup_archive-066",
+    "location": "backup_archive-066/main.py:8",
+    "snippet": "make_rsa_pair(ledger, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.485
+  },
+  {
+    "asset": "backup_archive-066",
+    "location": "backup_archive-066/main.py:15",
+    "snippet": "priv = RSA.importKey(open('hr.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:2",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:10",
+    "snippet": "priv = RSA.importKey(open('hr.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:19",
+    "snippet": "make_rsa_pair(sensor, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.547
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:25",
+    "snippet": "priv = RSA.importKey(open('sensor.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:26",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-070",
+    "location": "backup_archive-070/main.py:13",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-076",
+    "location": "backup_archive-076/main.py:1",
+    "snippet": "shared = kyber768.decaps(billing, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-076",
+    "location": "backup_archive-076/main.py:19",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-076",
+    "location": "backup_archive-076/main.py:22",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:8",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:9",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:12",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:14",
+    "snippet": "shared = kyber768.decaps(portal, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:15",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:16",
+    "snippet": "shared = kyber768.decaps(billing, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-096",
+    "location": "backup_archive-096/main.py:2",
+    "snippet": "ledger_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-096",
+    "location": "backup_archive-096/main.py:5",
+    "snippet": "priv = RSA.importKey(open('agent.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-096",
+    "location": "backup_archive-096/main.py:12",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-096",
+    "location": "backup_archive-096/main.py:16",
+    "snippet": "make_rsa_pair(portal, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.613
+  },
+  {
+    "asset": "backup_archive-096",
+    "location": "backup_archive-096/main.py:18",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-096",
+    "location": "backup_archive-096/main.py:20",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-107",
+    "location": "backup_archive-107/main.py:2",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-107",
+    "location": "backup_archive-107/main.py:4",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-107",
+    "location": "backup_archive-107/main.py:6",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-107",
+    "location": "backup_archive-107/main.py:13",
+    "snippet": "shared = kyber768.decaps(sensor, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-107",
+    "location": "backup_archive-107/main.py:15",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-107",
+    "location": "backup_archive-107/main.py:25",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-003",
+    "location": "code_signing-003/main.py:5",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-003",
+    "location": "code_signing-003/main.py:7",
+    "snippet": "portal = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-003",
+    "location": "code_signing-003/main.py:12",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-007",
+    "location": "code_signing-007/main.py:4",
+    "snippet": "ledger = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-007",
+    "location": "code_signing-007/main.py:7",
+    "snippet": "ECKeyPair ledger = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "code_signing-007",
+    "location": "code_signing-007/main.py:9",
+    "snippet": "ECKeyPair agent = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.505
+  },
+  {
+    "asset": "code_signing-007",
+    "location": "code_signing-007/main.py:21",
+    "snippet": "ledger = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:2",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:3",
+    "snippet": "vault = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:4",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:10",
+    "snippet": "relay = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:15",
+    "snippet": "ECKeyPair billing = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.564
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:16",
+    "snippet": "make_rsa_pair(portal, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.552
+  },
+  {
+    "asset": "code_signing-024",
+    "location": "code_signing-024/main.py:3",
+    "snippet": "make_rsa_pair(sensor, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.547
+  },
+  {
+    "asset": "code_signing-024",
+    "location": "code_signing-024/main.py:12",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-024",
+    "location": "code_signing-024/main.py:13",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-027",
+    "location": "code_signing-027/main.py:5",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-027",
+    "location": "code_signing-027/main.py:6",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-027",
+    "location": "code_signing-027/main.py:8",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-027",
+    "location": "code_signing-027/main.py:9",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-027",
+    "location": "code_signing-027/main.py:11",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-027",
+    "location": "code_signing-027/main.py:13",
+    "snippet": "ECKeyPair relay = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.51
+  },
+  {
+    "asset": "code_signing-036",
+    "location": "code_signing-036/main.py:9",
+    "snippet": "ECKeyPair portal = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.498
+  },
+  {
+    "asset": "code_signing-036",
+    "location": "code_signing-036/main.py:17",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-036",
+    "location": "code_signing-036/main.py:18",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-042",
+    "location": "code_signing-042/main.py:4",
+    "snippet": "sensor = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-042",
+    "location": "code_signing-042/main.py:5",
+    "snippet": "make_rsa_pair(sensor, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.553
+  },
+  {
+    "asset": "code_signing-042",
+    "location": "code_signing-042/main.py:6",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-044",
+    "location": "code_signing-044/main.py:2",
+    "snippet": "ECKeyPair ledger = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "code_signing-044",
+    "location": "code_signing-044/main.py:3",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-044",
+    "location": "code_signing-044/main.py:9",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-044",
+    "location": "code_signing-044/main.py:11",
+    "snippet": "ECKeyPair hr = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.514
+  },
+  {
+    "asset": "code_signing-044",
+    "location": "code_signing-044/main.py:12",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-044",
+    "location": "code_signing-044/main.py:16",
+    "snippet": "vault = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-044",
+    "location": "code_signing-044/main.py:17",
+    "snippet": "ECKeyPair relay = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.51
+  },
+  {
+    "asset": "code_signing-051",
+    "location": "code_signing-051/main.py:4",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-051",
+    "location": "code_signing-051/main.py:9",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-051",
+    "location": "code_signing-051/main.py:10",
+    "snippet": "make_rsa_pair(vault, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.531
+  },
+  {
+    "asset": "code_signing-051",
+    "location": "code_signing-051/main.py:14",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-051",
+    "location": "code_signing-051/main.py:20",
+    "snippet": "vault = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-051",
+    "location": "code_signing-051/main.py:21",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-058",
+    "location": "code_signing-058/main.py:2",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-058",
+    "location": "code_signing-058/main.py:3",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-058",
+    "location": "code_signing-058/main.py:14",
+    "snippet": "make_rsa_pair(relay, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.556
+  },
+  {
+    "asset": "code_signing-061",
+    "location": "code_signing-061/main.py:10",
+    "snippet": "make_rsa_pair(vault, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.545
+  },
+  {
+    "asset": "code_signing-061",
+    "location": "code_signing-061/main.py:14",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-061",
+    "location": "code_signing-061/main.py:18",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-061",
+    "location": "code_signing-061/main.py:19",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-088",
+    "location": "code_signing-088/main.py:5",
+    "snippet": "make_rsa_pair(relay, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.497
+  },
+  {
+    "asset": "code_signing-088",
+    "location": "code_signing-088/main.py:15",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-088",
+    "location": "code_signing-088/main.py:16",
+    "snippet": "hr_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-100",
+    "location": "code_signing-100/main.py:1",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-100",
+    "location": "code_signing-100/main.py:3",
+    "snippet": "hr = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-100",
+    "location": "code_signing-100/main.py:4",
+    "snippet": "make_rsa_pair(vault, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.545
+  },
+  {
+    "asset": "code_signing-100",
+    "location": "code_signing-100/main.py:8",
+    "snippet": "make_rsa_pair(hr, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.533
+  },
+  {
+    "asset": "code_signing-105",
+    "location": "code_signing-105/main.py:17",
+    "snippet": "make_rsa_pair(vault, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.531
+  },
+  {
+    "asset": "code_signing-105",
+    "location": "code_signing-105/main.py:18",
+    "snippet": "priv = RSA.importKey(open('vault.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-105",
+    "location": "code_signing-105/main.py:22",
+    "snippet": "make_rsa_pair(hr, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.533
+  },
+  {
+    "asset": "code_signing-105",
+    "location": "code_signing-105/main.py:23",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-105",
+    "location": "code_signing-105/main.py:24",
+    "snippet": "sensor = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-105",
+    "location": "code_signing-105/main.py:25",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-111",
+    "location": "code_signing-111/main.py:2",
+    "snippet": "make_rsa_pair(sensor, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.547
+  },
+  {
+    "asset": "code_signing-111",
+    "location": "code_signing-111/main.py:4",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-111",
+    "location": "code_signing-111/main.py:13",
+    "snippet": "vault = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-111",
+    "location": "code_signing-111/main.py:17",
+    "snippet": "make_rsa_pair(billing, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.614
+  },
+  {
+    "asset": "code_signing-111",
+    "location": "code_signing-111/main.py:22",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-116",
+    "location": "code_signing-116/main.py:2",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-116",
+    "location": "code_signing-116/main.py:13",
+    "snippet": "hr_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "code_signing-116",
+    "location": "code_signing-116/main.py:18",
+    "snippet": "ECKeyPair portal = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.498
+  },
+  {
+    "asset": "code_signing-116",
+    "location": "code_signing-116/main.py:23",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:4",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:9",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:12",
+    "snippet": "make_rsa_pair(billing, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.614
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:13",
+    "snippet": "ledger_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:14",
+    "snippet": "make_rsa_pair(ledger, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.485
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:16",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:19",
+    "snippet": "make_rsa_pair(vault, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.545
+  },
+  {
+    "asset": "database-025",
+    "location": "database-025/main.py:2",
+    "snippet": "shared = kyber768.decaps(sensor, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-025",
+    "location": "database-025/main.py:4",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-025",
+    "location": "database-025/main.py:6",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-025",
+    "location": "database-025/main.py:10",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-025",
+    "location": "database-025/main.py:12",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-025",
+    "location": "database-025/main.py:19",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-049",
+    "location": "database-049/main.py:2",
+    "snippet": "priv = RSA.importKey(open('portal.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-049",
+    "location": "database-049/main.py:8",
+    "snippet": "make_rsa_pair(sensor, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.547
+  },
+  {
+    "asset": "database-049",
+    "location": "database-049/main.py:9",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-083",
+    "location": "database-083/main.py:9",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-083",
+    "location": "database-083/main.py:12",
+    "snippet": "priv = RSA.importKey(open('sensor.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-106",
+    "location": "database-106/main.py:1",
+    "snippet": "priv = RSA.importKey(open('agent.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-106",
+    "location": "database-106/main.py:4",
+    "snippet": "priv = RSA.importKey(open('sensor.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-106",
+    "location": "database-106/main.py:8",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-106",
+    "location": "database-106/main.py:10",
+    "snippet": "hr_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-106",
+    "location": "database-106/main.py:11",
+    "snippet": "make_rsa_pair(ledger, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.471
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:4",
+    "snippet": "priv = RSA.importKey(open('portal.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:8",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:9",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:11",
+    "snippet": "make_rsa_pair(vault, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.545
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:13",
+    "snippet": "make_rsa_pair(ledger, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.485
+  },
+  {
+    "asset": "email_gateway-012",
+    "location": "email_gateway-012/main.py:7",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-012",
+    "location": "email_gateway-012/main.py:10",
+    "snippet": "make_rsa_pair(vault, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.538
+  },
+  {
+    "asset": "email_gateway-021",
+    "location": "email_gateway-021/main.py:2",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-021",
+    "location": "email_gateway-021/main.py:6",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-021",
+    "location": "email_gateway-021/main.py:9",
+    "snippet": "ECKeyPair billing = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.564
+  },
+  {
+    "asset": "email_gateway-021",
+    "location": "email_gateway-021/main.py:11",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-021",
+    "location": "email_gateway-021/main.py:12",
+    "snippet": "ledger = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-021",
+    "location": "email_gateway-021/main.py:14",
+    "snippet": "make_rsa_pair(sensor, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.561
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:2",
+    "snippet": "ECKeyPair portal = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.498
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:8",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:10",
+    "snippet": "ledger = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:11",
+    "snippet": "ledger = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:13",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:14",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:16",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:5",
+    "snippet": "shared = kyber768.decaps(agent, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:11",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:14",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:16",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:17",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:19",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:25",
+    "snippet": "shared = kyber768.decaps(sensor, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:4",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:11",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:14",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:18",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-046",
+    "location": "email_gateway-046/main.py:1",
+    "snippet": "ECKeyPair ledger = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "email_gateway-046",
+    "location": "email_gateway-046/main.py:3",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-046",
+    "location": "email_gateway-046/main.py:5",
+    "snippet": "ECKeyPair portal = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.498
+  },
+  {
+    "asset": "email_gateway-046",
+    "location": "email_gateway-046/main.py:19",
+    "snippet": "vault = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-053",
+    "location": "email_gateway-053/main.py:1",
+    "snippet": "priv = RSA.importKey(open('hr.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-053",
+    "location": "email_gateway-053/main.py:11",
+    "snippet": "make_rsa_pair(hr, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.605
+  },
+  {
+    "asset": "email_gateway-053",
+    "location": "email_gateway-053/main.py:16",
+    "snippet": "vault_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-053",
+    "location": "email_gateway-053/main.py:18",
+    "snippet": "hr = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:2",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:4",
+    "snippet": "ECKeyPair billing = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.564
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:8",
+    "snippet": "ECKeyPair sensor = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.475
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:9",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:11",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:13",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:15",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-062",
+    "location": "email_gateway-062/main.py:1",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-062",
+    "location": "email_gateway-062/main.py:2",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-062",
+    "location": "email_gateway-062/main.py:5",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-062",
+    "location": "email_gateway-062/main.py:7",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-062",
+    "location": "email_gateway-062/main.py:8",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-062",
+    "location": "email_gateway-062/main.py:14",
+    "snippet": "priv = RSA.importKey(open('hr.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-065",
+    "location": "email_gateway-065/main.py:2",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-065",
+    "location": "email_gateway-065/main.py:4",
+    "snippet": "vault = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-065",
+    "location": "email_gateway-065/main.py:13",
+    "snippet": "ECKeyPair agent = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.505
+  },
+  {
+    "asset": "email_gateway-065",
+    "location": "email_gateway-065/main.py:16",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-065",
+    "location": "email_gateway-065/main.py:19",
+    "snippet": "sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-065",
+    "location": "email_gateway-065/main.py:20",
+    "snippet": "ECKeyPair sensor = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.475
+  },
+  {
+    "asset": "email_gateway-065",
+    "location": "email_gateway-065/main.py:23",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-068",
+    "location": "email_gateway-068/main.py:3",
+    "snippet": "make_rsa_pair(sensor, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.553
+  },
+  {
+    "asset": "email_gateway-068",
+    "location": "email_gateway-068/main.py:4",
+    "snippet": "make_rsa_pair(billing, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.679
+  },
+  {
+    "asset": "email_gateway-068",
+    "location": "email_gateway-068/main.py:5",
+    "snippet": "make_rsa_pair(portal, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.552
+  },
+  {
+    "asset": "email_gateway-068",
+    "location": "email_gateway-068/main.py:6",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-068",
+    "location": "email_gateway-068/main.py:10",
+    "snippet": "priv = RSA.importKey(open('sensor.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-068",
+    "location": "email_gateway-068/main.py:12",
+    "snippet": "ECKeyPair ledger = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "email_gateway-069",
+    "location": "email_gateway-069/main.py:2",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-069",
+    "location": "email_gateway-069/main.py:3",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-069",
+    "location": "email_gateway-069/main.py:7",
+    "snippet": "make_rsa_pair(agent, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.515
+  },
+  {
+    "asset": "email_gateway-069",
+    "location": "email_gateway-069/main.py:12",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "email_gateway-069",
+    "location": "email_gateway-069/main.py:18",
+    "snippet": "vault = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-071",
+    "location": "email_gateway-071/main.py:10",
+    "snippet": "relay = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-071",
+    "location": "email_gateway-071/main.py:11",
+    "snippet": "priv = RSA.importKey(open('agent.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-071",
+    "location": "email_gateway-071/main.py:13",
+    "snippet": "priv = RSA.importKey(open('portal.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-071",
+    "location": "email_gateway-071/main.py:15",
+    "snippet": "priv = RSA.importKey(open('portal.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-073",
+    "location": "email_gateway-073/main.py:7",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-073",
+    "location": "email_gateway-073/main.py:10",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-073",
+    "location": "email_gateway-073/main.py:12",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-091",
+    "location": "email_gateway-091/main.py:10",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-091",
+    "location": "email_gateway-091/main.py:15",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-091",
+    "location": "email_gateway-091/main.py:16",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-091",
+    "location": "email_gateway-091/main.py:21",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:3",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:4",
+    "snippet": "ledger = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:13",
+    "snippet": "make_rsa_pair(hr, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.533
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:14",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:15",
+    "snippet": "relay = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:22",
+    "snippet": "portal = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:1",
+    "snippet": "priv = RSA.importKey(open('hr.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:3",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:8",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:10",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:15",
+    "snippet": "make_rsa_pair(billing, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.614
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:16",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:18",
+    "snippet": "portal = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:10",
+    "snippet": "hr = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:11",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:12",
+    "snippet": "portal = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:13",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:15",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:16",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:18",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-037",
+    "location": "iot_fleet-037/main.py:19",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-038",
+    "location": "iot_fleet-038/main.py:9",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-038",
+    "location": "iot_fleet-038/main.py:10",
+    "snippet": "ECKeyPair hr = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.514
+  },
+  {
+    "asset": "iot_fleet-038",
+    "location": "iot_fleet-038/main.py:14",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-038",
+    "location": "iot_fleet-038/main.py:22",
+    "snippet": "relay = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-038",
+    "location": "iot_fleet-038/main.py:23",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-038",
+    "location": "iot_fleet-038/main.py:25",
+    "snippet": "vault = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-038",
+    "location": "iot_fleet-038/main.py:26",
+    "snippet": "sensor = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-045",
+    "location": "iot_fleet-045/main.py:3",
+    "snippet": "hr = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-045",
+    "location": "iot_fleet-045/main.py:7",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-045",
+    "location": "iot_fleet-045/main.py:11",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-045",
+    "location": "iot_fleet-045/main.py:12",
+    "snippet": "ECKeyPair relay = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.51
+  },
+  {
+    "asset": "iot_fleet-045",
+    "location": "iot_fleet-045/main.py:14",
+    "snippet": "sensor = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-074",
+    "location": "iot_fleet-074/main.py:10",
+    "snippet": "shared = kyber768.decaps(ledger, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-074",
+    "location": "iot_fleet-074/main.py:15",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:1",
+    "snippet": "ECKeyPair portal = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.498
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:7",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:9",
+    "snippet": "sensor = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:11",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:12",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:13",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:14",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-079",
+    "location": "iot_fleet-079/main.py:15",
+    "snippet": "ECKeyPair ledger = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "iot_fleet-080",
+    "location": "iot_fleet-080/main.py:4",
+    "snippet": "vault = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-080",
+    "location": "iot_fleet-080/main.py:5",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-080",
+    "location": "iot_fleet-080/main.py:6",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-080",
+    "location": "iot_fleet-080/main.py:8",
+    "snippet": "hr = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-080",
+    "location": "iot_fleet-080/main.py:9",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-080",
+    "location": "iot_fleet-080/main.py:10",
+    "snippet": "ECKeyPair billing = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.564
+  },
+  {
+    "asset": "iot_fleet-080",
+    "location": "iot_fleet-080/main.py:16",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-095",
+    "location": "iot_fleet-095/main.py:2",
+    "snippet": "ECKeyPair billing = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.564
+  },
+  {
+    "asset": "iot_fleet-095",
+    "location": "iot_fleet-095/main.py:3",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-095",
+    "location": "iot_fleet-095/main.py:18",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-097",
+    "location": "iot_fleet-097/main.py:6",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-097",
+    "location": "iot_fleet-097/main.py:7",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-097",
+    "location": "iot_fleet-097/main.py:11",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-109",
+    "location": "iot_fleet-109/main.py:1",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-109",
+    "location": "iot_fleet-109/main.py:3",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-109",
+    "location": "iot_fleet-109/main.py:6",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-109",
+    "location": "iot_fleet-109/main.py:7",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "iot_fleet-109",
+    "location": "iot_fleet-109/main.py:15",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-109",
+    "location": "iot_fleet-109/main.py:17",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-109",
+    "location": "iot_fleet-109/main.py:21",
+    "snippet": "vault = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-110",
+    "location": "iot_fleet-110/main.py:2",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-112",
+    "location": "iot_fleet-112/main.py:2",
+    "snippet": "sensor = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-112",
+    "location": "iot_fleet-112/main.py:3",
+    "snippet": "ECKeyPair billing = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.564
+  },
+  {
+    "asset": "iot_fleet-112",
+    "location": "iot_fleet-112/main.py:7",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "iot_fleet-112",
+    "location": "iot_fleet-112/main.py:18",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-017",
+    "location": "mainframe_core-017/main.py:4",
+    "snippet": "tls_dh_params = ffdhe2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-017",
+    "location": "mainframe_core-017/main.py:5",
+    "snippet": "crypto.createDiffieHellman(1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-017",
+    "location": "mainframe_core-017/main.py:9",
+    "snippet": "group = KexGroup.MODP_4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-017",
+    "location": "mainframe_core-017/main.py:11",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-017",
+    "location": "mainframe_core-017/main.py:12",
+    "snippet": "group = KexGroup.MODP_1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.91
+  },
+  {
+    "asset": "mainframe_core-017",
+    "location": "mainframe_core-017/main.py:15",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-017",
+    "location": "mainframe_core-017/main.py:17",
+    "snippet": "crypto.createDiffieHellman(1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-018",
+    "location": "mainframe_core-018/main.py:4",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-018",
+    "location": "mainframe_core-018/main.py:7",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-033",
+    "location": "mainframe_core-033/main.py:10",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-033",
+    "location": "mainframe_core-033/main.py:14",
+    "snippet": "priv = RSA.importKey(open('ledger.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-033",
+    "location": "mainframe_core-033/main.py:17",
+    "snippet": "sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-034",
+    "location": "mainframe_core-034/main.py:4",
+    "snippet": "tls_dh_params = ffdhe1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-034",
+    "location": "mainframe_core-034/main.py:5",
+    "snippet": "group = KexGroup.MODP_3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.908
+  },
+  {
+    "asset": "mainframe_core-034",
+    "location": "mainframe_core-034/main.py:6",
+    "snippet": "vault = DiffieHellman(prime_bits=3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-034",
+    "location": "mainframe_core-034/main.py:14",
+    "snippet": "agent = DiffieHellman(prime_bits=2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-043",
+    "location": "mainframe_core-043/main.py:14",
+    "snippet": "shared = kyber768.decaps(vault, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-043",
+    "location": "mainframe_core-043/main.py:15",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-043",
+    "location": "mainframe_core-043/main.py:24",
+    "snippet": "shared = kyber768.decaps(billing, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-043",
+    "location": "mainframe_core-043/main.py:27",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-048",
+    "location": "mainframe_core-048/main.py:2",
+    "snippet": "vault_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-048",
+    "location": "mainframe_core-048/main.py:8",
+    "snippet": "tls_dh_params = ffdhe2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-048",
+    "location": "mainframe_core-048/main.py:11",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:3",
+    "snippet": "crypto.createDiffieHellman(4096)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:5",
+    "snippet": "group = KexGroup.MODP_2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.897
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:6",
+    "snippet": "crypto.createDiffieHellman(1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:7",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:10",
+    "snippet": "crypto.createDiffieHellman(4096)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:11",
+    "snippet": "tls_dh_params = ffdhe4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:21",
+    "snippet": "agent_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-059",
+    "location": "mainframe_core-059/main.py:22",
+    "snippet": "make_rsa_pair(sensor, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.561
+  },
+  {
+    "asset": "mainframe_core-064",
+    "location": "mainframe_core-064/main.py:4",
+    "snippet": "make_rsa_pair(vault, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.545
+  },
+  {
+    "asset": "mainframe_core-064",
+    "location": "mainframe_core-064/main.py:10",
+    "snippet": "group = KexGroup.MODP_4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-064",
+    "location": "mainframe_core-064/main.py:13",
+    "snippet": "priv = RSA.importKey(open('vault.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-075",
+    "location": "mainframe_core-075/main.py:4",
+    "snippet": "tls_dh_params = ffdhe4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-075",
+    "location": "mainframe_core-075/main.py:6",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-075",
+    "location": "mainframe_core-075/main.py:8",
+    "snippet": "make_rsa_pair(portal, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.544
+  },
+  {
+    "asset": "mainframe_core-075",
+    "location": "mainframe_core-075/main.py:11",
+    "snippet": "make_rsa_pair(vault, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.531
+  },
+  {
+    "asset": "mainframe_core-075",
+    "location": "mainframe_core-075/main.py:14",
+    "snippet": "tls_dh_params = ffdhe2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-082",
+    "location": "mainframe_core-082/main.py:4",
+    "snippet": "make_rsa_pair(relay, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.482
+  },
+  {
+    "asset": "mainframe_core-082",
+    "location": "mainframe_core-082/main.py:5",
+    "snippet": "tls_dh_params = ffdhe1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:1",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:2",
+    "snippet": "tls_dh_params = ffdhe1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:9",
+    "snippet": "sensor = DiffieHellman(prime_bits=1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:12",
+    "snippet": "make_rsa_pair(hr, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.527
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:24",
+    "snippet": "tls_dh_params = ffdhe3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:25",
+    "snippet": "make_rsa_pair(hr, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.533
+  },
+  {
+    "asset": "mainframe_core-101",
+    "location": "mainframe_core-101/main.py:3",
+    "snippet": "group = KexGroup.MODP_4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-101",
+    "location": "mainframe_core-101/main.py:5",
+    "snippet": "group = KexGroup.MODP_1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.91
+  },
+  {
+    "asset": "mainframe_core-101",
+    "location": "mainframe_core-101/main.py:11",
+    "snippet": "make_rsa_pair(agent, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.509
+  },
+  {
+    "asset": "mainframe_core-119",
+    "location": "mainframe_core-119/main.py:1",
+    "snippet": "shared = kyber768.decaps(agent, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-119",
+    "location": "mainframe_core-119/main.py:3",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-119",
+    "location": "mainframe_core-119/main.py:5",
+    "snippet": "shared = kyber768.decaps(vault, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "mainframe_core-119",
+    "location": "mainframe_core-119/main.py:14",
+    "snippet": "shared = kyber768.decaps(billing, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:10",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:11",
+    "snippet": "shared = kyber768.decaps(hr, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:20",
+    "snippet": "shared = kyber768.decaps(billing, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:23",
+    "snippet": "shared = kyber768.decaps(portal, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-019",
+    "location": "partner_api-019/main.py:2",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "partner_api-019",
+    "location": "partner_api-019/main.py:12",
+    "snippet": "group = KexGroup.MODP_2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.897
+  },
+  {
+    "asset": "partner_api-019",
+    "location": "partner_api-019/main.py:16",
+    "snippet": "ECKeyPair hr = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.514
+  },
+  {
+    "asset": "partner_api-019",
+    "location": "partner_api-019/main.py:20",
+    "snippet": "tls_dh_params = ffdhe3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-019",
+    "location": "partner_api-019/main.py:22",
+    "snippet": "make_rsa_pair(sensor, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.553
+  },
+  {
+    "asset": "partner_api-030",
+    "location": "partner_api-030/main.py:7",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-030",
+    "location": "partner_api-030/main.py:9",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:2",
+    "snippet": "make_rsa_pair(billing, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.626
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:4",
+    "snippet": "crypto.createDiffieHellman(1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:6",
+    "snippet": "hr = DiffieHellman(prime_bits=2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:7",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:8",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:9",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:10",
+    "snippet": "sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-031",
+    "location": "partner_api-031/main.py:12",
+    "snippet": "make_rsa_pair(sensor, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.561
+  },
+  {
+    "asset": "partner_api-039",
+    "location": "partner_api-039/main.py:3",
+    "snippet": "priv = RSA.importKey(open('vault.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-039",
+    "location": "partner_api-039/main.py:14",
+    "snippet": "sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-039",
+    "location": "partner_api-039/main.py:16",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-039",
+    "location": "partner_api-039/main.py:19",
+    "snippet": "ECKeyPair hr = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.514
+  },
+  {
+    "asset": "partner_api-039",
+    "location": "partner_api-039/main.py:21",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-056",
+    "location": "partner_api-056/main.py:1",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-056",
+    "location": "partner_api-056/main.py:5",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-056",
+    "location": "partner_api-056/main.py:11",
+    "snippet": "ledger = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-056",
+    "location": "partner_api-056/main.py:13",
+    "snippet": "agent = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-063",
+    "location": "partner_api-063/main.py:3",
+    "snippet": "hr = DiffieHellman(prime_bits=2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-063",
+    "location": "partner_api-063/main.py:6",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-077",
+    "location": "partner_api-077/main.py:5",
+    "snippet": "make_rsa_pair(relay, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.482
+  },
+  {
+    "asset": "partner_api-077",
+    "location": "partner_api-077/main.py:7",
+    "snippet": "group = KexGroup.MODP_1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.91
+  },
+  {
+    "asset": "partner_api-077",
+    "location": "partner_api-077/main.py:8",
+    "snippet": "tls_dh_params = ffdhe2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-077",
+    "location": "partner_api-077/main.py:9",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-077",
+    "location": "partner_api-077/main.py:10",
+    "snippet": "portal = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-078",
+    "location": "partner_api-078/main.py:7",
+    "snippet": "tls_dh_params = ffdhe3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-078",
+    "location": "partner_api-078/main.py:9",
+    "snippet": "tls_dh_params = ffdhe1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-078",
+    "location": "partner_api-078/main.py:16",
+    "snippet": "vault = DiffieHellman(prime_bits=3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-078",
+    "location": "partner_api-078/main.py:17",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-078",
+    "location": "partner_api-078/main.py:19",
+    "snippet": "vault = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-078",
+    "location": "partner_api-078/main.py:20",
+    "snippet": "sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-078",
+    "location": "partner_api-078/main.py:23",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-081",
+    "location": "partner_api-081/main.py:3",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-081",
+    "location": "partner_api-081/main.py:4",
+    "snippet": "shared = kyber768.decaps(billing, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-081",
+    "location": "partner_api-081/main.py:11",
+    "snippet": "shared = kyber768.decaps(agent, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-081",
+    "location": "partner_api-081/main.py:15",
+    "snippet": "shared = kyber768.decaps(agent, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-085",
+    "location": "partner_api-085/main.py:1",
+    "snippet": "ECKeyPair portal = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.498
+  },
+  {
+    "asset": "partner_api-085",
+    "location": "partner_api-085/main.py:3",
+    "snippet": "group = KexGroup.MODP_2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.897
+  },
+  {
+    "asset": "partner_api-085",
+    "location": "partner_api-085/main.py:5",
+    "snippet": "vault_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-085",
+    "location": "partner_api-085/main.py:13",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-085",
+    "location": "partner_api-085/main.py:16",
+    "snippet": "make_rsa_pair(ledger, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.485
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:6",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:7",
+    "snippet": "sensor = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:11",
+    "snippet": "portal_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:12",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:13",
+    "snippet": "crypto.createDiffieHellman(2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:17",
+    "snippet": "portal = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:18",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:1",
+    "snippet": "portal = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:2",
+    "snippet": "agent = DiffieHellman(prime_bits=2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:3",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:8",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:15",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:18",
+    "snippet": "relay = DiffieHellman(prime_bits=1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:20",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-094",
+    "location": "partner_api-094/main.py:21",
+    "snippet": "tls_dh_params = ffdhe4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-099",
+    "location": "partner_api-099/main.py:1",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-099",
+    "location": "partner_api-099/main.py:7",
+    "snippet": "shared = kyber768.decaps(billing, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-099",
+    "location": "partner_api-099/main.py:11",
+    "snippet": "shared = kyber768.decaps(portal, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-102",
+    "location": "partner_api-102/main.py:1",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-102",
+    "location": "partner_api-102/main.py:3",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "partner_api-102",
+    "location": "partner_api-102/main.py:5",
+    "snippet": "make_rsa_pair(portal, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.537
+  },
+  {
+    "asset": "partner_api-102",
+    "location": "partner_api-102/main.py:6",
+    "snippet": "hr = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-102",
+    "location": "partner_api-102/main.py:9",
+    "snippet": "ECKeyPair agent = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.505
+  },
+  {
+    "asset": "partner_api-102",
+    "location": "partner_api-102/main.py:10",
+    "snippet": "make_rsa_pair(hr, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.542
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:3",
+    "snippet": "shared = kyber768.decaps(portal, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:6",
+    "snippet": "shared = kyber768.decaps(sensor, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:7",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:16",
+    "snippet": "shared = kyber768.decaps(ledger, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:21",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-117",
+    "location": "partner_api-117/main.py:5",
+    "snippet": "ledger = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-117",
+    "location": "partner_api-117/main.py:14",
+    "snippet": "relay = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-117",
+    "location": "partner_api-117/main.py:17",
+    "snippet": "priv = RSA.importKey(open('vault.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "partner_api-117",
+    "location": "partner_api-117/main.py:21",
+    "snippet": "ECKeyPair vault = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.522
+  },
+  {
+    "asset": "pki_root_ca-010",
+    "location": "pki_root_ca-010/main.py:3",
+    "snippet": "make_rsa_pair(portal, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.537
+  },
+  {
+    "asset": "pki_root_ca-010",
+    "location": "pki_root_ca-010/main.py:8",
+    "snippet": "ledger_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-010",
+    "location": "pki_root_ca-010/main.py:10",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-010",
+    "location": "pki_root_ca-010/main.py:14",
+    "snippet": "priv = RSA.importKey(open('portal.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-010",
+    "location": "pki_root_ca-010/main.py:16",
+    "snippet": "make_rsa_pair(portal, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.613
+  },
+  {
+    "asset": "pki_root_ca-010",
+    "location": "pki_root_ca-010/main.py:23",
+    "snippet": "make_rsa_pair(sensor, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.553
+  },
+  {
+    "asset": "pki_root_ca-020",
+    "location": "pki_root_ca-020/main.py:2",
+    "snippet": "make_rsa_pair(ledger, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.485
+  },
+  {
+    "asset": "pki_root_ca-020",
+    "location": "pki_root_ca-020/main.py:7",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-020",
+    "location": "pki_root_ca-020/main.py:12",
+    "snippet": "make_rsa_pair(sensor, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.62
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:4",
+    "snippet": "shared = kyber768.decaps(relay, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:8",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:9",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:16",
+    "snippet": "shared = kyber768.decaps(sensor, ct)",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:22",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-072",
+    "location": "pki_root_ca-072/main.py:1",
+    "snippet": "priv = RSA.importKey(open('hr.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-072",
+    "location": "pki_root_ca-072/main.py:6",
+    "snippet": "make_rsa_pair(ledger, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.477
+  },
+  {
+    "asset": "pki_root_ca-072",
+    "location": "pki_root_ca-072/main.py:10",
+    "snippet": "priv = RSA.importKey(open('hr.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-072",
+    "location": "pki_root_ca-072/main.py:16",
+    "snippet": "make_rsa_pair(agent, 4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.523
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:2",
+    "snippet": "priv = RSA.importKey(open('billing.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:5",
+    "snippet": "make_rsa_pair(billing, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.621
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:8",
+    "snippet": "priv = RSA.importKey(open('sensor.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:9",
+    "snippet": "make_rsa_pair(ledger, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.541
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:11",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:16",
+    "snippet": "vault_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-104",
+    "location": "pki_root_ca-104/main.py:2",
+    "snippet": "priv = RSA.importKey(open('agent.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-104",
+    "location": "pki_root_ca-104/main.py:3",
+    "snippet": "priv = RSA.importKey(open('agent.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "pki_root_ca-104",
+    "location": "pki_root_ca-104/main.py:10",
+    "snippet": "make_rsa_pair(billing, 2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.679
+  },
+  {
+    "asset": "pki_root_ca-114",
+    "location": "pki_root_ca-114/main.py:14",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-000",
+    "location": "vpn_gateway-000/main.py:1",
+    "snippet": "crypto.createDiffieHellman(2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-000",
+    "location": "vpn_gateway-000/main.py:3",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-000",
+    "location": "vpn_gateway-000/main.py:16",
+    "snippet": "group = KexGroup.MODP_1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.91
+  },
+  {
+    "asset": "vpn_gateway-004",
+    "location": "vpn_gateway-004/main.py:1",
+    "snippet": "ledger = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-004",
+    "location": "vpn_gateway-004/main.py:3",
+    "snippet": "group = KexGroup.MODP_3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.908
+  },
+  {
+    "asset": "vpn_gateway-004",
+    "location": "vpn_gateway-004/main.py:4",
+    "snippet": "group = KexGroup.MODP_3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.908
+  },
+  {
+    "asset": "vpn_gateway-004",
+    "location": "vpn_gateway-004/main.py:9",
+    "snippet": "tls_dh_params = ffdhe3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-004",
+    "location": "vpn_gateway-004/main.py:10",
+    "snippet": "group = KexGroup.MODP_3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.908
+  },
+  {
+    "asset": "vpn_gateway-004",
+    "location": "vpn_gateway-004/main.py:14",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:3",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:4",
+    "snippet": "sensor = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:7",
+    "snippet": "ECKeyPair sensor = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.475
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:8",
+    "snippet": "ECKeyPair ledger = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:9",
+    "snippet": "group = KexGroup.MODP_2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.897
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:14",
+    "snippet": "group = KexGroup.MODP_3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.908
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:20",
+    "snippet": "sensor = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-009",
+    "location": "vpn_gateway-009/main.py:21",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-011",
+    "location": "vpn_gateway-011/main.py:1",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-011",
+    "location": "vpn_gateway-011/main.py:11",
+    "snippet": "sensor = DiffieHellman(prime_bits=2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-011",
+    "location": "vpn_gateway-011/main.py:14",
+    "snippet": "hr = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-011",
+    "location": "vpn_gateway-011/main.py:15",
+    "snippet": "group = KexGroup.MODP_1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.91
+  },
+  {
+    "asset": "vpn_gateway-011",
+    "location": "vpn_gateway-011/main.py:16",
+    "snippet": "tls_dh_params = ffdhe1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-011",
+    "location": "vpn_gateway-011/main.py:19",
+    "snippet": "ledger = DiffieHellman(prime_bits=2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-011",
+    "location": "vpn_gateway-011/main.py:21",
+    "snippet": "sensor = DiffieHellman(prime_bits=2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-014",
+    "location": "vpn_gateway-014/main.py:4",
+    "snippet": "crypto.createDiffieHellman(2048)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-014",
+    "location": "vpn_gateway-014/main.py:8",
+    "snippet": "ECKeyPair sensor = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.475
+  },
+  {
+    "asset": "vpn_gateway-014",
+    "location": "vpn_gateway-014/main.py:9",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-014",
+    "location": "vpn_gateway-014/main.py:14",
+    "snippet": "agent = DiffieHellman(prime_bits=1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-014",
+    "location": "vpn_gateway-014/main.py:19",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-014",
+    "location": "vpn_gateway-014/main.py:21",
+    "snippet": "tls_dh_params = ffdhe4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:1",
+    "snippet": "tls_dh_params = ffdhe4096",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:4",
+    "snippet": "vault = DiffieHellman(prime_bits=3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:5",
+    "snippet": "group = KexGroup.MODP_3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.908
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:8",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:10",
+    "snippet": "vault = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:11",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:15",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-015",
+    "location": "vpn_gateway-015/main.py:19",
+    "snippet": "billing = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-022",
+    "location": "vpn_gateway-022/main.py:2",
+    "snippet": "group = KexGroup.MODP_3072",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.908
+  },
+  {
+    "asset": "vpn_gateway-022",
+    "location": "vpn_gateway-022/main.py:3",
+    "snippet": "group = KexGroup.MODP_1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "ml",
+    "confidence": 0.91
+  },
+  {
+    "asset": "vpn_gateway-022",
+    "location": "vpn_gateway-022/main.py:4",
+    "snippet": "ECKeyPair hr = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.514
+  },
+  {
+    "asset": "vpn_gateway-022",
+    "location": "vpn_gateway-022/main.py:7",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-052",
+    "location": "vpn_gateway-052/main.py:2",
+    "snippet": "tls_dh_params = ffdhe1024",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-052",
+    "location": "vpn_gateway-052/main.py:6",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-052",
+    "location": "vpn_gateway-052/main.py:15",
+    "snippet": "tls_dh_params = ffdhe2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-052",
+    "location": "vpn_gateway-052/main.py:20",
+    "snippet": "portal = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-057",
+    "location": "vpn_gateway-057/main.py:2",
+    "snippet": "tls_dh_params = ffdhe2048",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-057",
+    "location": "vpn_gateway-057/main.py:6",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-057",
+    "location": "vpn_gateway-057/main.py:11",
+    "snippet": "agent = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-092",
+    "location": "vpn_gateway-092/main.py:1",
+    "snippet": "crypto.createDiffieHellman(1024)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-092",
+    "location": "vpn_gateway-092/main.py:8",
+    "snippet": "billing = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-092",
+    "location": "vpn_gateway-092/main.py:9",
+    "snippet": "portal = DiffieHellman(prime_bits=3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "vpn_gateway-092",
+    "location": "vpn_gateway-092/main.py:11",
+    "snippet": "crypto.createDiffieHellman(3072)",
+    "label": "DH",
+    "algorithm": "DH",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-016",
+    "location": "web_app-016/main.py:3",
+    "snippet": "hr = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-016",
+    "location": "web_app-016/main.py:8",
+    "snippet": "relay = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-016",
+    "location": "web_app-016/main.py:15",
+    "snippet": "sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-016",
+    "location": "web_app-016/main.py:17",
+    "snippet": "make_rsa_pair(sensor, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.553
+  },
+  {
+    "asset": "web_app-050",
+    "location": "web_app-050/main.py:1",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-050",
+    "location": "web_app-050/main.py:2",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-050",
+    "location": "web_app-050/main.py:3",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-050",
+    "location": "web_app-050/main.py:6",
+    "snippet": "signer = Dilithium3()",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:1",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:6",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:7",
+    "snippet": "ECKeyPair agent = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.505
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:13",
+    "snippet": "billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:14",
+    "snippet": "ledger = ECDSA.generate(curve='secp384r1')",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:15",
+    "snippet": "ECKeyPair hr = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.514
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:22",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-084",
+    "location": "web_app-084/main.py:24",
+    "snippet": "relay_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:1",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:4",
+    "snippet": "sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 4096 })",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:8",
+    "snippet": "priv = RSA.importKey(open('relay.key').read())",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:9",
+    "snippet": "ECKeyPair billing = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.564
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:11",
+    "snippet": "make_rsa_pair(relay, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:21",
+    "snippet": "make_rsa_pair(vault, 1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.531
+  },
+  {
+    "asset": "web_app-115",
+    "location": "web_app-115/main.py:3",
+    "snippet": "ECKeyPair ledger = curve25519_keypair()",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.488
+  },
+  {
+    "asset": "web_app-115",
+    "location": "web_app-115/main.py:9",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-115",
+    "location": "web_app-115/main.py:12",
+    "snippet": "crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "web_app-115",
+    "location": "web_app-115/main.py:14",
+    "snippet": "make_rsa_pair(portal, 3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "ml",
+    "confidence": 0.544
+  },
+  {
+    "asset": "web_app-115",
+    "location": "web_app-115/main.py:17",
+    "snippet": "sensor = nacl.signing.SigningKey.generate()  # ed25519",
+    "label": "ECC",
+    "algorithm": "ECDSA",
+    "usage": "both",
+    "method": "rule",
+    "confidence": 1.0
+  },
+  {
+    "asset": "backup_archive-005",
+    "location": "backup_archive-005/main.py:11",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "backup_archive-005",
+    "location": "backup_archive-005/main.py:12",
+    "snippet": "kms.encrypt(KeyId=agent, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "backup_archive-013",
+    "location": "backup_archive-013/main.py:14",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "backup_archive-026",
+    "location": "backup_archive-026/main.py:10",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-028",
+    "location": "backup_archive-028/main.py:1",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-028",
+    "location": "backup_archive-028/main.py:2",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-028",
+    "location": "backup_archive-028/main.py:4",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-032",
+    "location": "backup_archive-032/main.py:2",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-035",
+    "location": "backup_archive-035/main.py:12",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-041",
+    "location": "backup_archive-041/main.py:15",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-054",
+    "location": "backup_archive-054/main.py:4",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-060",
+    "location": "backup_archive-060/main.py:13",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-066",
+    "location": "backup_archive-066/main.py:12",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:15",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:17",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-067",
+    "location": "backup_archive-067/main.py:24",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-070",
+    "location": "backup_archive-070/main.py:10",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-070",
+    "location": "backup_archive-070/main.py:12",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-076",
+    "location": "backup_archive-076/main.py:4",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "backup_archive-076",
+    "location": "backup_archive-076/main.py:8",
+    "snippet": "kms.encrypt(KeyId=ledger, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "backup_archive-076",
+    "location": "backup_archive-076/main.py:18",
+    "snippet": "kms.encrypt(KeyId=relay, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:7",
+    "snippet": "kms.encrypt(KeyId=hr, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "backup_archive-089",
+    "location": "backup_archive-089/main.py:11",
+    "snippet": "kms.encrypt(KeyId=hr, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "backup_archive-096",
+    "location": "backup_archive-096/main.py:7",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "backup_archive-107",
+    "location": "backup_archive-107/main.py:11",
+    "snippet": "kms.encrypt(KeyId=relay, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "code_signing-007",
+    "location": "code_signing-007/main.py:15",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-007",
+    "location": "code_signing-007/main.py:22",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-007",
+    "location": "code_signing-007/main.py:25",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:5",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-008",
+    "location": "code_signing-008/main.py:11",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-036",
+    "location": "code_signing-036/main.py:6",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-042",
+    "location": "code_signing-042/main.py:3",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-058",
+    "location": "code_signing-058/main.py:12",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-088",
+    "location": "code_signing-088/main.py:9",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "code_signing-111",
+    "location": "code_signing-111/main.py:20",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "database-002",
+    "location": "database-002/main.py:8",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "database-025",
+    "location": "database-025/main.py:14",
+    "snippet": "kms.encrypt(KeyId=ledger, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "database-049",
+    "location": "database-049/main.py:3",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "database-083",
+    "location": "database-083/main.py:6",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "database-106",
+    "location": "database-106/main.py:14",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:1",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:12",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "database-113",
+    "location": "database-113/main.py:15",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "email_gateway-012",
+    "location": "email_gateway-012/main.py:6",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "email_gateway-023",
+    "location": "email_gateway-023/main.py:4",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "email_gateway-029",
+    "location": "email_gateway-029/main.py:8",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:8",
+    "snippet": "kms.encrypt(KeyId=sensor, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:15",
+    "snippet": "kms.encrypt(KeyId=hr, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:16",
+    "snippet": "kms.encrypt(KeyId=ledger, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "email_gateway-040",
+    "location": "email_gateway-040/main.py:20",
+    "snippet": "kms.encrypt(KeyId=portal, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "email_gateway-053",
+    "location": "email_gateway-053/main.py:20",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "email_gateway-055",
+    "location": "email_gateway-055/main.py:3",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "email_gateway-062",
+    "location": "email_gateway-062/main.py:9",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "email_gateway-068",
+    "location": "email_gateway-068/main.py:15",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "email_gateway-069",
+    "location": "email_gateway-069/main.py:8",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.99
+  },
+  {
+    "asset": "email_gateway-071",
+    "location": "email_gateway-071/main.py:4",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.99
+  },
+  {
+    "asset": "email_gateway-073",
+    "location": "email_gateway-073/main.py:17",
+    "snippet": "kms.encrypt(KeyId=sensor, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "email_gateway-091",
+    "location": "email_gateway-091/main.py:8",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.99
+  },
+  {
+    "asset": "email_gateway-091",
+    "location": "email_gateway-091/main.py:23",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.99
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:9",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.99
+  },
+  {
+    "asset": "email_gateway-108",
+    "location": "email_gateway-108/main.py:23",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.99
+  },
+  {
+    "asset": "email_gateway-118",
+    "location": "email_gateway-118/main.py:5",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.99
+  },
+  {
+    "asset": "iot_fleet-074",
+    "location": "iot_fleet-074/main.py:1",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "iot_fleet-074",
+    "location": "iot_fleet-074/main.py:4",
+    "snippet": "kms.encrypt(KeyId=relay, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "iot_fleet-074",
+    "location": "iot_fleet-074/main.py:5",
+    "snippet": "kms.encrypt(KeyId=agent, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "iot_fleet-074",
+    "location": "iot_fleet-074/main.py:17",
+    "snippet": "kms.encrypt(KeyId=agent, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "iot_fleet-110",
+    "location": "iot_fleet-110/main.py:3",
+    "snippet": "kms.encrypt(KeyId=hr, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "iot_fleet-110",
+    "location": "iot_fleet-110/main.py:9",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-018",
+    "location": "mainframe_core-018/main.py:9",
+    "snippet": "kms.encrypt(KeyId=relay, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-033",
+    "location": "mainframe_core-033/main.py:12",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "mainframe_core-043",
+    "location": "mainframe_core-043/main.py:10",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-043",
+    "location": "mainframe_core-043/main.py:11",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-043",
+    "location": "mainframe_core-043/main.py:16",
+    "snippet": "kms.encrypt(KeyId=hr, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "mainframe_core-075",
+    "location": "mainframe_core-075/main.py:5",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "mainframe_core-082",
+    "location": "mainframe_core-082/main.py:19",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:6",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "mainframe_core-098",
+    "location": "mainframe_core-098/main.py:10",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:2",
+    "snippet": "kms.encrypt(KeyId=portal, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:5",
+    "snippet": "kms.encrypt(KeyId=agent, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:7",
+    "snippet": "kms.encrypt(KeyId=agent, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-001",
+    "location": "partner_api-001/main.py:18",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-019",
+    "location": "partner_api-019/main.py:9",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "partner_api-030",
+    "location": "partner_api-030/main.py:1",
+    "snippet": "kms.encrypt(KeyId=sensor, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-030",
+    "location": "partner_api-030/main.py:3",
+    "snippet": "kms.encrypt(KeyId=ledger, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-030",
+    "location": "partner_api-030/main.py:8",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-030",
+    "location": "partner_api-030/main.py:12",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-030",
+    "location": "partner_api-030/main.py:16",
+    "snippet": "kms.encrypt(KeyId=hr, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.93
+  },
+  {
+    "asset": "partner_api-056",
+    "location": "partner_api-056/main.py:4",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "partner_api-063",
+    "location": "partner_api-063/main.py:15",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "partner_api-081",
+    "location": "partner_api-081/main.py:13",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "partner_api-093",
+    "location": "partner_api-093/main.py:3",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "partner_api-099",
+    "location": "partner_api-099/main.py:8",
+    "snippet": "kms.encrypt(KeyId=portal, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "partner_api-099",
+    "location": "partner_api-099/main.py:18",
+    "snippet": "kms.encrypt(KeyId=agent, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "partner_api-099",
+    "location": "partner_api-099/main.py:19",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:4",
+    "snippet": "kms.encrypt(KeyId=relay, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:12",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "partner_api-103",
+    "location": "partner_api-103/main.py:18",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.92
+  },
+  {
+    "asset": "pki_root_ca-020",
+    "location": "pki_root_ca-020/main.py:10",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.97
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:10",
+    "snippet": "kms.encrypt(KeyId=hr, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:25",
+    "snippet": "kms.encrypt(KeyId=ledger, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "pki_root_ca-047",
+    "location": "pki_root_ca-047/main.py:27",
+    "snippet": "kms.encrypt(KeyId=relay, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "pki_root_ca-072",
+    "location": "pki_root_ca-072/main.py:17",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "pki_root_ca-087",
+    "location": "pki_root_ca-087/main.py:3",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "pki_root_ca-087",
+    "location": "pki_root_ca-087/main.py:6",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "pki_root_ca-087",
+    "location": "pki_root_ca-087/main.py:21",
+    "snippet": "new RSACryptoServiceProvider(3072)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:3",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "pki_root_ca-090",
+    "location": "pki_root_ca-090/main.py:10",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "pki_root_ca-104",
+    "location": "pki_root_ca-104/main.py:16",
+    "snippet": "new RSACryptoServiceProvider(2048)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "pki_root_ca-114",
+    "location": "pki_root_ca-114/main.py:6",
+    "snippet": "kms.encrypt(KeyId=vault, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "pki_root_ca-114",
+    "location": "pki_root_ca-114/main.py:7",
+    "snippet": "kms.encrypt(KeyId=relay, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "pki_root_ca-114",
+    "location": "pki_root_ca-114/main.py:17",
+    "snippet": "kms.encrypt(KeyId=billing, EncryptionAlgorithm='SYMMETRIC_DEFAULT')  # AES-256-GCM",
+    "label": "SAFE",
+    "algorithm": "ML-KEM",
+    "usage": "key_exchange",
+    "method": "llm",
+    "confidence": 0.9
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:14",
+    "snippet": "new RSACryptoServiceProvider(4096)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  },
+  {
+    "asset": "web_app-086",
+    "location": "web_app-086/main.py:15",
+    "snippet": "new RSACryptoServiceProvider(1024)",
+    "label": "RSA",
+    "algorithm": "RSA",
+    "usage": "both",
+    "method": "llm",
+    "confidence": 0.98
+  }
+]

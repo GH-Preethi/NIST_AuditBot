@@ -1,0 +1,17 @@
+vault_exchange = MarketExchange('NYSE')
+priv = RSA.importKey(open('billing.key').read())
+vault = nacl.signing.SigningKey.generate()  # ed25519
+billing_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })
+new RSACryptoServiceProvider(4096)
+handshake_count += 1
+signal.signal(SIGTERM, handler)
+return render(request, 'ledger.html')
+sensor_exchange = MarketExchange('NYSE')
+relay = ECDSA.generate(curve='secp384r1')
+new RSACryptoServiceProvider(1024)
+signal.signal(SIGTERM, handler)
+signal.signal(SIGTERM, handler)
+agent_exchange = MarketExchange('NYSE')
+ECKeyPair billing = curve25519_keypair()
+make_rsa_pair(portal, 4096)
+agent_exchange = MarketExchange('NYSE')

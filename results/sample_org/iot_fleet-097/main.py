@@ -1,0 +1,12 @@
+return render(request, 'billing.html')
+return render(request, 'portal.html')
+return render(request, 'portal.html')
+agent_exchange = MarketExchange('NYSE')
+return render(request, 'vault.html')
+shared = kyber768.decaps(relay, ct)
+shared = kyber768.decaps(hr, ct)
+signal.signal(SIGTERM, handler)
+signal.signal(SIGTERM, handler)
+handshake_count += 1
+signer = Dilithium3()
+return render(request, 'vault.html')

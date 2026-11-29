@@ -1,0 +1,16 @@
+signal.signal(SIGTERM, handler)
+priv = RSA.importKey(open('agent.key').read())
+priv = RSA.importKey(open('agent.key').read())
+primary_key = models.AutoField()
+signal.signal(SIGTERM, handler)
+handshake_count += 1
+return render(request, 'vault.html')
+signal.signal(SIGTERM, handler)
+primary_key = models.AutoField()
+make_rsa_pair(billing, 2048)
+return render(request, 'hr.html')
+handshake_count += 1
+signal.signal(SIGTERM, handler)
+primary_key = models.AutoField()
+signal.signal(SIGTERM, handler)
+new RSACryptoServiceProvider(2048)

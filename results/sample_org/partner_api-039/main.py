@@ -1,0 +1,21 @@
+return render(request, 'relay.html')
+handshake_count += 1
+priv = RSA.importKey(open('vault.key').read())
+primary_key = models.AutoField()
+return render(request, 'relay.html')
+primary_key = models.AutoField()
+return render(request, 'sensor.html')
+handshake_count += 1
+return render(request, 'agent.html')
+signal.signal(SIGTERM, handler)
+sensor_exchange = MarketExchange('NYSE')
+handshake_count += 1
+signal.signal(SIGTERM, handler)
+sensor_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 1024 })
+billing_exchange = MarketExchange('NYSE')
+crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })
+primary_key = models.AutoField()
+billing_exchange = MarketExchange('NYSE')
+ECKeyPair hr = curve25519_keypair()
+return render(request, 'portal.html')
+crypto.createDiffieHellman(3072)

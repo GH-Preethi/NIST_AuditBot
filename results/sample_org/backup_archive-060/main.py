@@ -1,0 +1,21 @@
+signal.signal(SIGTERM, handler)
+signal.signal(SIGTERM, handler)
+primary_key = models.AutoField()
+priv = RSA.importKey(open('vault.key').read())
+make_rsa_pair(relay, 4096)
+signal.signal(SIGTERM, handler)
+handshake_count += 1
+return render(request, 'agent.html')
+primary_key = models.AutoField()
+return render(request, 'billing.html')
+handshake_count += 1
+make_rsa_pair(vault, 3072)
+new RSACryptoServiceProvider(2048)
+signal.signal(SIGTERM, handler)
+make_rsa_pair(portal, 4096)
+ledger_keys = crypto.generateKeyPairSync('rsa', { modulusLength: 3072 })
+make_rsa_pair(relay, 4096)
+signal.signal(SIGTERM, handler)
+handshake_count += 1
+return render(request, 'relay.html')
+signal.signal(SIGTERM, handler)

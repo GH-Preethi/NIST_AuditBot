@@ -1,0 +1,26 @@
+tls_dh_params = ffdhe4096
+return render(request, 'sensor.html')
+signal.signal(SIGTERM, handler)
+vault = DiffieHellman(prime_bits=3072)
+group = KexGroup.MODP_3072
+signal.signal(SIGTERM, handler)
+primary_key = models.AutoField()
+crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })
+return render(request, 'agent.html')
+vault = ECDSA.generate(curve='secp384r1')
+crypto.createDiffieHellman(3072)
+primary_key = models.AutoField()
+portal_exchange = MarketExchange('NYSE')
+primary_key = models.AutoField()
+crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })
+signal.signal(SIGTERM, handler)
+return render(request, 'sensor.html')
+return render(request, 'relay.html')
+billing = ECDSA.generate(curve='secp384r1')
+return render(request, 'sensor.html')
+signal.signal(SIGTERM, handler)
+agent_exchange = MarketExchange('NYSE')
+handshake_count += 1
+handshake_count += 1
+agent_exchange = MarketExchange('NYSE')
+return render(request, 'relay.html')

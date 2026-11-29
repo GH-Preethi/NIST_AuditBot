@@ -1,0 +1,17 @@
+return render(request, 'sensor.html')
+priv = RSA.importKey(open('ledger.key').read())
+priv = RSA.importKey(open('portal.key').read())
+return render(request, 'agent.html')
+signal.signal(SIGTERM, handler)
+handshake_count += 1
+return render(request, 'portal.html')
+hr_exchange = MarketExchange('NYSE')
+primary_key = models.AutoField()
+new RSACryptoServiceProvider(4096)
+make_rsa_pair(sensor, 4096)
+primary_key = models.AutoField()
+primary_key = models.AutoField()
+vault_exchange = MarketExchange('NYSE')
+handshake_count += 1
+billing_exchange = MarketExchange('NYSE')
+make_rsa_pair(sensor, 4096)

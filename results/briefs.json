@@ -1,0 +1,400 @@
+{
+  "mainframe_core-098:P1": {
+    "summary": "Approve Phase 1 for mainframe_core-098: replace quantum-vulnerable key establishment (DH and RSA, detected by rule, LLM and ML scanners) with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519). The asset holds health data with a 49-year shelf life, is marked harvestable, and has p_exposed=1.0. It is legacy and vendor-managed, with 39 crypto call sites and 78 dependencies. The estimated effort is 2.95 years at p50 and 4.42 years at p90.",
+    "why_now": "Health data with a 49-year confidentiality requirement is exposed to harvest-now-decrypt-later today, so every month of delay adds permanently at-risk traffic. Starting at 2026.9 gives a p50 finish of 2029.85, only about 0.15 years before the 2030 NIST IR 8547 deprecation date. The p90 finish of 2031.32 misses it, which is why the action is flagged at_risk. Priority is 0.9953. Any slip in start date directly increases the chance of missing the deadline.",
+    "steps": [
+      "Confirm the inventory: verify all 39 crypto call sites and identify which use DH versus RSA for key establishment and which use RSA for signatures. Signatures are out of scope for this phase.",
+      "Engage the vendor: obtain a written roadmap and dates for FIPS 203 ML-KEM / X25519MLKEM768 support in the mainframe TLS/crypto stack, and confirm FIPS 140-3 validation status of the module.",
+      "Map the 78 dependencies and peers (usage=both: inbound and outbound) and record each one's hybrid KEX readiness.",
+      "Enable X25519MLKEM768 as the preferred group, with classical fallback kept temporarily for non-ready peers, behind a configuration flag in a non-production environment.",
+      "Run interoperability, performance and message-size tests (larger key shares and ciphertexts, possible MTU/buffer limits on legacy paths).",
+      "Roll out in stages, starting with the highest-volume external or harvestable links. Monitor the negotiated groups.",
+      "Track classical-only fallback connections and set a retirement date for them before 2030.",
+      "Arrange PQC training or vendor support to address low team skill (0.35)."
+    ],
+    "target_configuration": "TLS 1.3 (or the vendor-equivalent channel) with X25519MLKEM768 as the preferred key-exchange group, per FIPS 203 ML-KEM-768 combined with X25519. Classical-only groups are allowed only as a logged, time-boxed fallback for peers listed in the dependency inventory. All DH and RSA key transport is removed from key establishment. Signature/certificate migration to ML-DSA or SLH-DSA is deferred to a later phase.",
+    "risks": [
+      "Schedule: the p90 finish of 2031.32 exceeds the 2030 deprecation date, and vendor dependency may push it later.",
+      "The vendor may not yet support ML-KEM on this platform. This is unverified and could block or delay the work.",
+      "Legacy stack limits: handshake size, buffers or protocol versions (e.g., no TLS 1.3) on older components.",
+      "Interop breakage across 78 dependencies, and downgrade to classical if fallback is not monitored.",
+      "Low team PQC skill (0.35) increases the risk of misconfiguration.",
+      "Data already harvested before cutover stays exposed. This migration does not fix past traffic.",
+      "Regulatory or compliance validation for health data may add review time."
+    ],
+    "rollback": "Use the configuration flag to restore the previous classical group list per environment or link. Keep the prior configuration and certificates intact during rollout. Rollback re-opens harvest exposure, so it must be time-limited, logged, and must trigger re-planning.",
+    "verification": [
+      "Handshake logs or packet captures show X25519MLKEM768 negotiated on migrated links.",
+      "No remaining DH or RSA key-establishment usage at the 39 call sites, confirmed by a re-scan with the rule, ML and LLM detectors.",
+      "The fallback-to-classical rate is tracked and trends toward zero.",
+      "The vendor module's FIPS 140-3 / FIPS 203 status is documented.",
+      "Performance and latency are within SLA on mainframe workloads."
+    ],
+    "reviewer_should_check": [
+      "Whether the vendor has committed to ML-KEM support and on what dates.",
+      "Whether the 2026.9 start is resourced, given the deadline margin is only about 0.15 years at p50.",
+      "Whether the RSA findings are key transport or signatures, to confirm the scope split.",
+      "That the dependency and peer readiness list covers both inbound and outbound usage.",
+      "The fallback policy and its sunset date before 2030.",
+      "A contingency plan if p90 materializes, such as compensating controls (network segmentation, encrypted tunnels with PQC) for health data links."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "database-083:P1": {
+    "summary": "Approve Phase 1 for database-083: replace RSA-based key exchange with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519) on the database's key-establishment paths. The asset holds health data with a 48.2-year shelf life, is flagged harvestable, and p_exposed is 1.0. Planned start is 2026.9. Estimated duration is 2.88 years at p50 and 3.18 at p90, giving finish dates of 2029.78 (p50) and 2030.08 (p90) against a 2030 deadline. The action is rated at_risk.",
+    "why_now": "Key exchange protecting health data is exposed to harvest-now-decrypt-later attacks. Traffic captured today must stay confidential for about 48 years, well past any plausible cryptographically relevant quantum computer timeline. NIST IR 8547 deprecates RSA and other quantum-vulnerable algorithms in 2030. The p90 finish of 2030.08 already overshoots that date, so any delay to the 2026.9 start pushes the median toward the deadline. Every month of delay also adds more harvestable ciphertext that cannot be protected retroactively.",
+    "steps": [
+      "Inventory all 144 crypto call sites and 76 dependencies. Confirm which use RSA for key establishment (evidence: RSA flagged by both LLM and rule-based detection) and which use it for signatures or at-rest encryption, which are out of scope for this action.",
+      "Confirm that the TLS/driver stack on both the server and every client supports the X25519MLKEM768 named group, or identify which libraries need upgrading.",
+      "Enable hybrid X25519MLKEM768 key exchange on server listeners, initially alongside the existing groups. Prefer TLS 1.3 with ECDHE-only key exchange and remove RSA key transport.",
+      "Migrate client connections (application services, replication links, backup and admin tooling) in waves, prioritizing paths that carry health data over untrusted networks.",
+      "Once all clients negotiate the hybrid group, remove RSA key-exchange suites and classical-only groups from the server configuration.",
+      "Record the crypto inventory update and keep configuration crypto-agile for future parameter changes."
+    ],
+    "target_configuration": "TLS 1.3 on all database connections, including client, replication and backup paths, using X25519MLKEM768 as the preferred and eventually required key-exchange group. RSA key transport is disabled. Server and client libraries must have FIPS 203-conformant ML-KEM-768. Certificates and signatures are unchanged in this phase.",
+    "risks": [
+      "Deadline risk: the p90 finish of 2030.08 exceeds the 2030 deprecation date. A slow start or dependency upgrade delays could leave RSA key exchange in use past deprecation.",
+      "Client incompatibility: some of the 76 dependencies may lack hybrid group support, causing handshake failures or a silent fallback to classical groups.",
+      "Larger key shares (about 1.2 KB) can hit MTU or middlebox issues and add slight handshake latency on high-connection-rate workloads.",
+      "Detection evidence may be incomplete. Some RSA uses could be signatures or at-rest encryption that need a separate action, or call sites could be missed.",
+      "Data already captured under RSA key exchange stays vulnerable. This migration protects future traffic only."
+    ],
+    "rollback": "Keep classical groups enabled in parallel during the rollout, so rollback means reverting the server and client group-preference configuration to the previous list. Do not remove RSA or classical suites until all clients have been verified. Version-control the configurations and test the revert in staging before each wave.",
+    "verification": [
+      "Packet captures or handshake logs show X25519MLKEM768 negotiated on every database connection path.",
+      "Server-side metrics show zero handshakes using RSA key transport or classical-only groups after cutover.",
+      "Interop tests pass for every client driver and dependency version in use.",
+      "Connection latency and error rates stay within SLO after each wave.",
+      "Confirm the library's ML-KEM implementation is FIPS 203 conformant, for example via CMVP/ACVP status where required."
+    ],
+    "reviewer_should_check": [
+      "Whether the 2026.9 start is resourced. Given the at_risk status, consider extra staffing or earlier start to pull p90 under 2030.",
+      "Whether the database stack and client drivers support the hybrid group today, since this is not stated in the asset data.",
+      "That the scope covers replication, backup and internal links, not only client-facing ports.",
+      "Whether separate actions exist for any RSA signature or at-rest encryption uses found during inventory.",
+      "Compliance requirements for health data, such as FIPS-validated modules, that constrain library choice."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "backup_archive-054:P1": {
+    "summary": "Approve Phase 1 for backup_archive-054: replace RSA-based key establishment with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519). The asset is a vendor-managed health-data backup archive. Its data has a 47.6-year shelf life, it is harvestable (p_exposed 1.0), and both LLM and rule-based scans found RSA. It has 19 crypto call sites across 19 dependencies. Estimated effort is 0.33 years at p50 and 1.42 years at p90. Planned start is 2026.9, with finish at 2027.23 (p50) or 2028.32 (p90), ahead of the 2030 deprecation deadline.",
+    "why_now": "Health data archived today must stay confidential for about 47.6 years, well past any plausible quantum threat horizon. RSA key exchange in the backup path is therefore exposed to harvest-now-decrypt-later today. The retention flag is set and p_exposed is 1.0. Priority is 0.99, the highest tier. The p90 finish of 2028.32 leaves only about 1.7 years of buffer before NIST IR 8547 deprecation in 2030. Vendor dependency adds schedule uncertainty, so starting now protects new backups as early as possible.",
+    "steps": [
+      "Confirm the vendor's PQC roadmap and get written confirmation that X25519MLKEM768 (or an equivalent hybrid ML-KEM-768 mode) is supported in the backup product, agent and storage transport, including version numbers.",
+      "Inventory all 19 crypto call sites and 19 dependencies. Classify each RSA use as key transport/encryption or as signatures, certificates or authentication; signatures are out of scope for this phase.",
+      "Determine where RSA protects data: in-transit TLS to the archive, RSA-wrapped data-encryption keys at rest, or both. Plan hybrid KEM key wrapping for at-rest key encapsulation if the vendor supports it.",
+      "Upgrade the vendor components and crypto libraries in a staging environment and enable the X25519MLKEM768 group as preferred, with classical fallback temporarily allowed for interoperability testing.",
+      "Run backup and restore tests in staging, including restores of archives created before the change, and measure handshake and throughput overhead.",
+      "Roll out to production in stages, then disable RSA key-transport cipher suites once all clients negotiate the hybrid group.",
+      "Re-wrap stored data-encryption keys under the hybrid scheme if feasible. Record which existing archives remain RSA-protected and therefore stay harvest-exposed.",
+      "Update the crypto inventory and evidence records for backup_archive-054."
+    ],
+    "target_configuration": "All key establishment for backup_archive-054 uses hybrid X25519MLKEM768 (ML-KEM-768 per FIPS 203 combined with X25519). This applies to backup transport such as TLS 1.3, using the vendor-supported hybrid group, and, where the vendor supports it, to at-rest key wrapping. RSA key transport is disabled after cutover. Symmetric data encryption is AES-256 or stronger (to be verified). Signature and certificate migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) is handled in a later phase.",
+    "risks": [
+      "Vendor-managed: hybrid support may not exist, may be delayed, or may only cover transport and not at-rest key wrapping, which would push the finish toward or beyond the p90 date of 2028.32.",
+      "Archives already written with RSA-protected keys stay vulnerable to harvesting unless they are re-encrypted or re-wrapped.",
+      "Restore compatibility: older agents or restore tooling may fail to negotiate the hybrid group or to read re-wrapped archives.",
+      "Larger ML-KEM key shares may break middleboxes, MTU-sensitive paths or legacy proxies in the backup network.",
+      "Evidence is detection-based (LLM plus rule). The actual RSA usage pattern across the 19 call sites is not confirmed and may include signature uses outside this phase's scope.",
+      "Leaving classical fallback enabled too long would allow downgrade to RSA."
+    ],
+    "rollback": "Keep the previous vendor version and configuration available. If backup or restore fails, restore the prior cipher and group configuration (re-enabling classical-only key exchange) on the affected components and confirm restore capability. Do not delete original RSA-wrapped keys until hybrid-wrapped copies have been verified by successful test restores. Record any rollback as a risk exception against the 2030 deadline.",
+    "verification": [
+      "Packet capture or TLS logs show the X25519MLKEM768 group negotiated on all backup and restore sessions, with no RSA key transport.",
+      "Full backup and restore round-trip succeeds for both new archives and pre-migration archives.",
+      "All 19 call sites are re-scanned and no RSA key-establishment use remains; any remaining RSA use is documented as signature-only for a later phase.",
+      "The library or vendor build is confirmed to implement FIPS 203 ML-KEM-768, with validation status recorded.",
+      "Performance and backup-window impact are within acceptable limits."
+    ],
+    "reviewer_should_check": [
+      "The vendor has committed in writing to hybrid ML-KEM support, with dates consistent with the 2028.32 p90 finish.",
+      "Scope: whether at-rest key wrapping is included or only transport. If only transport, decide on a plan for the existing long-retention health archives.",
+      "Health-data regulatory and retention requirements, such as HIPAA or local equivalents, are satisfied during the change, including audit logging.",
+      "Rollback and fallback windows are time-bounded so classical-only key exchange does not persist.",
+      "The re-encryption and re-wrapping policy for historical archives, given the 47.6-year shelf life.",
+      "Whether the 1.42-year p90 estimate is credible given 19 dependencies and the team skill of 0.82; the true effort is unknown."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "email_gateway-069:P1": {
+    "summary": "Approve Phase 1 for email_gateway-069. It enables hybrid X25519MLKEM768 key establishment (FIPS 203 ML-KEM-768 combined with X25519) on the TLS channels of an in-house email gateway that handles health data. Evidence shows RSA and ECDSA in use. Phase 1 covers key exchange only. ECDSA/RSA signatures and certificates are out of scope and need a later phase targeting ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+    "why_now": "The gateway carries health data with a 45-year shelf life. It is flagged harvestable and retention-sensitive, with p_exposed 1.0, so any traffic captured today is exposed to harvest-now-decrypt-later attacks well past 2035. The estimated duration is 2.13 years at p50 and 2.35 at p90. Starting at 2027.23 gives a p90 finish of 2029.58, about 0.4 years before the NIST IR 8547 2030 deprecation date. That margin is thin, so any delay to the start will push the finish toward or past the deadline. Priority is 0.99.",
+    "steps": [
+      "Inventory all 176 crypto call sites and 73 dependencies. Map each to the SMTP/STARTTLS, submission, IMAP/POP, HTTPS admin, or API endpoint it serves, for both inbound and outbound.",
+      "Confirm the TLS library versions support the X25519MLKEM768 named group (codepoint 0x11EC), and upgrade the dependencies that don't.",
+      "Enable X25519MLKEM768 as the preferred group, with X25519 and the existing ECDHE groups kept as fallback. Require TLS 1.3 wherever it is negotiable.",
+      "Stage the change in a test environment and test interop against major peer MTAs and clients, including handling of larger ClientHello/ServerHello messages and middlebox fragmentation.",
+      "Roll out gradually, inbound and outbound listeners separately, while monitoring the share of handshakes that negotiate the hybrid group.",
+      "Record which peers fall back to classical key exchange, and open a tracked follow-up phase for ML-DSA/SLH-DSA signatures and certificates."
+    ],
+    "target_configuration": "TLS 1.3 with supported_groups preference: X25519MLKEM768 first, then X25519 and the existing classical ECDHE groups as fallback, on all gateway listeners and outbound connections. Certificates and signature algorithms are unchanged in this phase. Opportunistic STARTTLS peers that lack PQC support will continue to negotiate classical key exchange.",
+    "risks": [
+      "The p90 finish of 2029.58 leaves little slack before 2030, so a slip in the start date or scope growth across 176 call sites could breach the deadline.",
+      "Interop failures may occur with peer MTAs or middleboxes that can't handle the larger hybrid key shares. Opportunistic SMTP TLS may then silently downgrade to plaintext or classical key exchange instead of failing visibly.",
+      "Some of the 73 dependencies may lack ML-KEM support, which would force library upgrades with regression risk.",
+      "Hybrid key exchange only covers new sessions. Health data already captured stays exposed, and stored mail is not protected by this change.",
+      "RSA/ECDSA signatures stay quantum-vulnerable until a follow-up phase is completed.",
+      "Handshake size and CPU costs rise somewhat; the impact under peak mail load is unverified."
+    ],
+    "rollback": "Use configuration-only rollback: remove X25519MLKEM768 from the supported-groups list and restore the previous group order on the affected listeners. Keep the prior configuration and library versions available for redeploy. Because classical fallback stays enabled throughout, rollback should not require coordinating with peers.",
+    "verification": [
+      "Packet captures or TLS logs show X25519MLKEM768 negotiated with PQC-capable peers on each listener and on outbound connections.",
+      "Fallback to X25519/ECDHE works with non-PQC peers, with no increase in plaintext delivery.",
+      "Mail delivery success rate, queue depth, and handshake error rates stay at baseline after rollout.",
+      "All 176 crypto call sites are recorded as migrated, fallback-only, or out of scope, with justification.",
+      "Latency and CPU under peak load are within agreed thresholds."
+    ],
+    "reviewer_should_check": [
+      "Whether the start date of 2027.23 is firm and resourced. A team PQC skill of 0.75 and 2.13 to 2.35 years of effort is a significant commitment.",
+      "That the TLS stack and its dependencies actually support X25519MLKEM768, since this is not confirmed by the given data.",
+      "Whether policy for health data requires enforced TLS (MTA-STS/DANE) rather than opportunistic STARTTLS, so downgrade risk is controlled.",
+      "That a follow-up phase for signatures and certificates (ML-DSA/SLH-DSA) and for at-rest encryption of retained mail is scheduled, given the 45-year shelf life.",
+      "That the evidence of RSA/ECDSA use (from ML, rule, and LLM detectors) has been confirmed by a human against real call sites."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "email_gateway-053:P1": {
+    "summary": "Approve Phase 1 for email_gateway-053: replace classical (RSA/ECDSA-detected) key exchange with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519) on the gateway's TLS/SMTP transport. The asset is a vendor-managed legacy email gateway that handles health data with a 44.1-year shelf life. Traffic is harvestable (p_exposed 1.0), so harvest-now-decrypt-later is the main threat. Planned start is 2029.36. The P50 finish is 2030.85 and the P90 finish is 2031.35, both after the 2030 deprecation deadline (deadline_risk: miss). This phase covers key establishment only. RSA/ECDSA signatures and certificates need a later phase (ML-DSA/SLH-DSA).",
+    "why_now": "Health data retained for about 44 years and sent over harvestable email transport is exposed today to record-now-decrypt-later attacks. Every month of delay adds permanently at-risk ciphertext. The current schedule misses the NIST IR 8547 2030 deprecation date even at P50 (+0.85 yr), so the start should be pulled forward from 2029.36 if at all possible. Vendor management and legacy status add lead time that should be engaged immediately. The 2035 disallowance gives a hard backstop. The 2030 date is already at risk.",
+    "steps": [
+      "Confirm with the vendor that the gateway firmware/software supports X25519MLKEM768 (TLS 1.3 group 0x11EC) for inbound and outbound SMTP STARTTLS and any HTTPS/admin interfaces. Obtain a roadmap date if support is not yet available.",
+      "Inventory the 176 crypto call sites and 10 dependencies. Classify each as key exchange (in scope) or signature/cert (deferred), and check whether the RSA/ECDSA evidence covers key transport (e.g., RSA key exchange or static ECDH) as well as signatures.",
+      "Ensure TLS 1.3 is enabled. Hybrid groups require TLS 1.3, so confirm whether legacy peers force TLS 1.2 fallback.",
+      "Configure the preferred groups as X25519MLKEM768 first, then X25519 and secp256r1 as fallback, in staging.",
+      "Test interoperability with major mail peers (MTA-to-MTA STARTTLS) and internal relays. Watch for ClientHello size/fragmentation issues with middleboxes.",
+      "Roll out in stages: outbound first, then inbound, with monitoring of the negotiated group and handshake failure rates.",
+      "Record which share of sessions negotiate the hybrid group, and log the classical-only fallbacks for follow-up.",
+      "Open a Phase 2 ticket for ML-DSA/SLH-DSA certificate and signature migration, and for at-rest encryption of stored health mail if applicable."
+    ],
+    "target_configuration": "TLS 1.3 with supported_groups ordered X25519MLKEM768, then X25519, then secp256r1. Classical fallback is allowed during the transition only for peers lacking hybrid support. The ML-KEM-768 implementation must be FIPS 203 conformant and vendor supplied and validated. Existing certificates (RSA/ECDSA) remain unchanged in this phase. TLS 1.2 is permitted only for legacy peer fallback, and its use is logged.",
+    "risks": [
+      "Schedule miss: the P50 and P90 finishes both fall after the 2030 deadline. Mitigate by starting earlier and escalating with the vendor.",
+      "Vendor dependency: hybrid support may not exist for this legacy product or version. This must be verified, and an upgrade or replacement may be required.",
+      "Opportunistic SMTP TLS means many external peers will still negotiate classical X25519. Protection is only as broad as peer adoption, so record the coverage achieved.",
+      "Larger ClientHello and key shares (about 1.2 KB extra) may break legacy middleboxes or cause TLS failure. Some MTAs then fall back to plaintext delivery, which is a worse outcome. Verify fallback behavior and consider enforcing TLS where policy allows.",
+      "Moderate team PQC skill (0.59) and 176 call sites raise the risk of misconfiguration.",
+      "Signatures remain quantum-vulnerable after this phase. Phase 1 does not complete the migration."
+    ],
+    "rollback": "Revert the supported_groups configuration to the prior classical list (X25519/secp256r1) via vendor config or a snapshot taken before the change. Use no code changes beyond configuration where possible, so rollback should take minutes. Keep the pre-change config backup and the vendor rollback procedure documented and tested in staging. The rollback trigger is handshake failure or mail delivery error rates above the agreed threshold, or any increase in plaintext delivery.",
+    "verification": [
+      "Packet capture or TLS logs show negotiated group X25519MLKEM768 (0x11EC) on inbound and outbound sessions with hybrid-capable peers.",
+      "Handshake failure and deferred-delivery rates are no worse than baseline over an agreed observation window.",
+      "Plaintext SMTP delivery count has not increased.",
+      "Vendor documentation confirms the ML-KEM implementation is FIPS 203 conformant, with CMVP/CAVP status checked.",
+      "A scanner confirms classical-only groups remain only as fallback, and the coverage percentage of hybrid sessions is reported.",
+      "Re-scanning the call-site inventory shows no remaining classical-only key-exchange paths in the gateway."
+    ],
+    "reviewer_should_check": [
+      "Whether the start date (2029.36) can be moved earlier, given that the estimates miss the 2030 deadline.",
+      "That vendor support for X25519MLKEM768 on this specific legacy version has been confirmed, not assumed.",
+      "That the scope is clear: key exchange only, with a Phase 2 plan for RSA/ECDSA signatures and certificates.",
+      "Whether stored and retained health email at rest needs separate protection beyond this transport fix.",
+      "The SMTP TLS fallback policy, ensuring hybrid failure cannot degrade to plaintext.",
+      "That a rollback test in staging has been completed and a monitoring threshold has been defined.",
+      "That the evidence mix (ECDSA by rule only; RSA by rule, LLM and ML) has been reconciled into a verified inventory."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "email_gateway-055:P1": {
+    "summary": "Approve Phase 1 for email_gateway-055: replace classical-only key establishment with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519) on the gateway's TLS paths. The asset handles health data with a 38.1-year shelf life, is harvestable, and is fully exposed (p_exposed 1.0). Evidence shows RSA and ECDSA in use, detected by rule, ML and LLM scanners. Phase 1 covers key exchange only. Migrating ECDSA/RSA signatures and certificates to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) is a separate later phase.",
+    "why_now": "The planned start is 2029.78, with p50 finish 2031.33 and p90 finish 2031.68. That misses the 2030 deadline at both estimates (deadline_risk: miss). NIST IR 8547 deprecates quantum-vulnerable algorithms in 2030 and disallows them in 2035. The data is harvestable health data and must stay confidential for about 38 years, so harvest-now-decrypt-later risk exists today, and every month of delay adds traffic that is already exposed. The schedule only meets the deadline if work starts now rather than in late 2029: at 1.55\u20131.9 estimated years, finishing by 2030 needs a start by roughly 2028.1\u20132028.45 at the latest. Priority score is 0.9788.",
+    "steps": [
+      "Inventory all 127 crypto call sites and 70 dependencies. Classify each as key exchange (in scope) or signature/cert (out of scope for P1). Confirm whether 'usage: both' means inbound and outbound SMTP/STARTTLS, client submission and/or admin/API TLS.",
+      "Confirm the TLS library and version support X25519MLKEM768 (codepoint 0x11EC). Upgrade the TLS stack and the dependencies that pin it if needed.",
+      "Configure supported groups with X25519MLKEM768 first and classical X25519/secp256r1 as fallback, since opportunistic STARTTLS peers will mostly be classical.",
+      "Deploy to staging and test against representative MTAs, mail clients and any health-system partners. Test with large ClientHello / HRR handling and middleboxes.",
+      "Roll out in canary stages (for example 5% \u2192 25% \u2192 100%) on outbound and inbound listeners, monitoring handshake failures and mail delivery latency.",
+      "Record negotiated-group telemetry per peer. Report the share of sessions using hybrid key exchange, and flag partners that cannot negotiate PQ for outreach.",
+      "Open the follow-on phase for signature and certificate migration (ECDSA/RSA \u2192 ML-DSA, or hybrid/composite where supported), plus any non-TLS RSA use such as S/MIME or DKIM if found."
+    ],
+    "target_configuration": "TLS 1.3 on all gateway listeners and outbound connections. Supported groups in order: X25519MLKEM768, X25519, secp256r1. Classical fallback is retained during the transition for interoperability, and pure-classical-only negotiation with internal endpoints should be disabled where the peers are controlled. Existing RSA/ECDSA certificates are unchanged in P1. The configuration should be managed as code with per-listener group policy.",
+    "risks": [
+      "Schedule risk: both estimates already miss the 2030 deadline, and the true migration effort is unknown (hidden). The size (26.3k LOC, 127 call sites, 70 dependencies) may push effort beyond p90.",
+      "External SMTP peers are mostly classical, so hybrid key exchange protects only the sessions with capable peers. Health data sent to non-PQ peers stays harvestable.",
+      "Larger key shares (about 1.2 KB) may break older middleboxes or peer TLS stacks, causing handshake failures or a silent fallback to plaintext under opportunistic STARTTLS.",
+      "Dependency upgrades across 70 dependencies may cause regressions in mail processing.",
+      "RSA found by LLM and rule scanners may include non-TLS uses such as S/MIME, DKIM or at-rest encryption that P1 does not cover. Scope must be confirmed.",
+      "Team PQC skill is moderate (0.73), so review and testing support may be needed."
+    ],
+    "rollback": "Revert the supported-groups configuration to the prior classical set using the config-as-code change, which needs no code rollback. Keep the previous TLS library build deployable until 100% rollout has been stable for an agreed period. The canary stages allow per-listener rollback, and mail queues should be drained or retried after reverting.",
+    "verification": [
+      "Handshake captures and logs show X25519MLKEM768 negotiated with PQ-capable test peers, and classical fallback works with legacy peers.",
+      "There is no increase in TLS handshake failures, STARTTLS downgrade-to-plaintext events or delivery deferrals compared with the baseline.",
+      "Telemetry reports the percentage of sessions using hybrid key exchange, broken down by inbound/outbound and by partner domain.",
+      "A re-scan of the call sites shows no remaining classical-only key-exchange paths in scope.",
+      "Latency and CPU stay within SLO under peak mail load."
+    ],
+    "reviewer_should_check": [
+      "Whether the start date can move earlier than 2029.78. The current plan knowingly misses the 2030 deadline for harvestable health data with a 38-year shelf life.",
+      "Whether the RSA and ECDSA evidence covers non-TLS uses (S/MIME, DKIM, stored-data encryption) that need separate actions.",
+      "That the signature migration phase (FIPS 204/205) is scheduled and tracked.",
+      "The policy for health-data mail to partners that cannot negotiate PQ, for example whether to require TLS, use partner outreach, or use alternative secure delivery.",
+      "That the deployed TLS library is a validated or approved build implementing FIPS 203 ML-KEM-768.",
+      "Resourcing, given 0.73 team skill and the unknown true migration effort."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "vpn_gateway-022:P1": {
+    "summary": "Approve Phase 1 migration of vpn_gateway-022 key exchange from classical DH to hybrid X25519 + ML-KEM-768 (FIPS 203). The asset carries harvestable health-data traffic with a 34.7-year shelf life, so it is exposed to harvest-now-decrypt-later today (p_exposed 1.0). As scheduled, the work misses the 2030 deadline: start 2029.85, p50 finish 2034.38, p90 finish 2036.28, past the 2035 disallow date. Approve, and pull the start date forward.",
+    "why_now": "Recorded key exchanges protecting health data must stay confidential until roughly 2060, so every session negotiated with classical DH today can be harvested. The estimated 4.5-year effort (p50) to 6.4-year effort (p90) reflects a legacy codebase (37.5k LOC, 78 dependencies, 54 crypto call sites) and low team PQC skill (0.26). Starting at 2029.85 guarantees a miss of the NIST IR 8547 2030 deprecation date, and in the p90 case also misses the 2035 disallow date. Starting now is the only lever that brings the finish near the deadline.",
+    "steps": [
+      "Confirm the VPN protocol stack. If it is IKEv2/IPsec, plan hybrid via RFC 9370 additional key exchange with ML-KEM-768. If it is TLS-based, use the X25519MLKEM768 group. Confirm the crypto library supports FIPS 203 ML-KEM-768.",
+      "Inventory all 54 crypto call sites and the 78 dependencies. Identify which ones perform DH negotiation and which perform ECDSA authentication.",
+      "Upgrade or patch the crypto library and VPN daemon to a version supporting hybrid ML-KEM-768. Because the asset is legacy, assess whether a backport or a replacement is required.",
+      "Enable IKE fragmentation (RFC 7383) or confirm TLS record handling, since ML-KEM-768 adds about 1.2 KB per key share and ciphertext.",
+      "Configure hybrid as the preferred group with classical fallback only for peers that are explicitly listed. Pilot with a small peer set.",
+      "Roll out to all peers. Track down-level peers and set a date to remove classical-only negotiation.",
+      "Schedule a separate follow-on action for ECDSA authentication (ML-DSA, FIPS 204), which is out of scope here.",
+      "Provide PQC training or external support for the team, given the 0.26 skill score."
+    ],
+    "target_configuration": "Key establishment: hybrid X25519 + ML-KEM-768 (FIPS 203), preferred for all sessions. Use the X25519MLKEM768 group for TLS-based VPNs, or an RFC 9370 additional ML-KEM-768 key exchange for IKEv2. Classical-only DH is permitted temporarily for documented legacy peers, with a removal date before 2030. Authentication remains ECDSA in this phase and must be migrated to ML-DSA in a later phase before 2035.",
+    "risks": [
+      "Schedule risk: the p50 finish of 2034.38 and p90 of 2036.28 miss the 2030 deadline even if work starts on time. Slippage pushes the asset past the 2035 disallow date.",
+      "Harvest-now-decrypt-later exposure continues for all traffic until hybrid is enforced. Data captured before cutover cannot be retroactively protected.",
+      "Legacy codebase and libraries may not support ML-KEM, forcing a component replacement rather than a configuration change.",
+      "Larger handshakes may cause IKE fragmentation or MTU problems and break interop with older peers.",
+      "Low team PQC skill raises the risk of misconfiguration, such as silent fallback to classical-only.",
+      "Leaving ECDSA in place means authentication remains quantum-vulnerable. This action does not address it."
+    ],
+    "rollback": "Revert the gateway configuration to the prior classical DH group set and redeploy the previous library or daemon version, which must be kept staged. Because the key exchange is hybrid, failures are interop issues rather than security regressions. Rollback restores prior behavior, but harvest-now-decrypt-later exposure resumes. Any rollback should be time-boxed with a re-attempt date.",
+    "verification": [
+      "Packet captures or gateway logs show the hybrid ML-KEM-768 + X25519 exchange negotiated for every peer.",
+      "Downgrade test: a peer offering only classical groups is rejected unless it is on the documented exception list.",
+      "Interop test passes against all peer types, with fragmented handshakes completing successfully.",
+      "Handshake latency and throughput are within acceptable bounds under load.",
+      "The crypto library version is confirmed to implement FIPS 203 ML-KEM-768, and its validation status is recorded.",
+      "A re-scan of the call sites shows no remaining classical-only DH negotiation paths."
+    ],
+    "reviewer_should_check": [
+      "Whether the start date can move from 2029.85 to now, and whether funding and staffing exist to compress the 4.5\u20136.4 year estimate.",
+      "The actual VPN protocol (IKEv2 vs. TLS-based) and library versions; these are not stated in the asset data.",
+      "Whether the 'ml'-sourced evidence (DH, ECDSA) has been confirmed by manual review.",
+      "That a follow-on ML-DSA action for ECDSA authentication is planned and scheduled before 2035.",
+      "Peer inventory and an exception policy for classical-only peers, with expiry dates.",
+      "Compliance requirements for health-data confidentiality over the 34.7-year retention period."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "vpn_gateway-011:P1": {
+    "summary": "Approve Phase 1 for vpn_gateway-011: replace classical DH key exchange with hybrid X25519 + ML-KEM-768 (FIPS 203). The gateway protects trade-secret data with a 37.9-year shelf life, and its traffic is flagged harvestable (p_exposed = 1.0). Under the current plan this action starts at 2030.85 and finishes around 2032.49 (P50) or 2033.35 (P90). That misses the 2030 deadline but lands before the 2035 disallow date. The scope is key exchange only. ECDSA authentication, which also appears in the evidence, is not addressed here.",
+    "why_now": "This is a harvest-now-decrypt-later exposure. Any session recorded today using classical DH could be decrypted once a quantum computer exists, while the data must stay secret until about 2063. Every month of delay adds more recorded traffic that cannot be protected after the fact. The scheduled start (2030.85) is already after the NIST IR 8547 deprecation date of 2030, so deadline_risk = miss. Approval should include pulling the start date forward. Starting roughly 1.6 to 2.5 years before 2030 is what the estimate requires to finish on time. Priority is 0.977.",
+    "steps": [
+      "Confirm with the vendor (the gateway is vendor-managed) which firmware release supports hybrid ML-KEM-768 key exchange. Identify the protocol: for IKEv2/IPsec, check for RFC 9370 additional key exchanges and ML-KEM IKEv2 support; for a TLS-based VPN, check for the X25519MLKEM768 group. Get a delivery date.",
+      "Inventory every peer and client connecting to this gateway and confirm each one can negotiate the hybrid group.",
+      "Test the vendor firmware in staging. Check for IKE fragmentation, since RFC 7383 handling is needed for larger key shares, and measure handshake latency and CPU load.",
+      "Deploy with hybrid preferred and classical allowed as a fallback for peers that cannot yet negotiate the hybrid group. Monitor which group each session negotiates.",
+      "Remove classical-only fallback once every peer is migrated, and schedule a separate phase to move authentication from ECDSA to ML-DSA (FIPS 204)."
+    ],
+    "target_configuration": "Key exchange uses hybrid X25519 + ML-KEM-768 (FIPS 203). The exact mechanism depends on protocol: X25519MLKEM768 for TLS, or IKEv2 with X25519 plus an ML-KEM-768 additional key exchange. Hybrid is preferred for all sessions. Classical-only DH is permitted temporarily and only for listed legacy peers, with a dated removal plan. Authentication (ECDSA) is unchanged in this phase.",
+    "risks": [
+      "The schedule misses the 2030 deadline unless the start date is pulled forward. The P90 finish of 2033.35 leaves little margin before the 2035 disallow date.",
+      "Delivery depends on the vendor, and the vendor's PQC firmware timeline is unverified.",
+      "There are 61 dependencies and 141 crypto call sites. The true migration effort is hidden, so the estimates (P50 1.64 years, P90 2.49 years) may be optimistic.",
+      "Larger key shares can cause fragmentation or MTU problems and handshake failures with some peers or middleboxes.",
+      "Leaving classical fallback in place indefinitely would keep the harvest exposure open.",
+      "ECDSA authentication remains quantum-vulnerable after this phase."
+    ],
+    "rollback": "Revert the gateway configuration or firmware to the previous classical DH group profile. Keep the prior firmware image and configuration snapshot ready before deployment. Because hybrid includes X25519, classical peers continue to work during the transition, so a partial rollback can be done per peer.",
+    "verification": [
+      "Packet captures or gateway logs show the hybrid ML-KEM-768 group negotiated for sessions.",
+      "A per-peer report shows which group each peer negotiated. The target is 100% hybrid with no unexpected classical sessions.",
+      "Staging and production tunnels run without IKE fragmentation errors or handshake failures, with acceptable latency and CPU load.",
+      "The vendor documents that its ML-KEM implementation conforms to FIPS 203, ideally with CMVP/CAVP validation status."
+    ],
+    "reviewer_should_check": [
+      "Whether the start date can move from 2030.85 to now so the action finishes before 2030.",
+      "That the vendor has committed in writing to firmware supporting hybrid ML-KEM, with a delivery date.",
+      "Which protocol the VPN uses (IKEv2/IPsec or TLS) and therefore which hybrid mechanism is correct.",
+      "That a follow-on phase exists to migrate ECDSA to ML-DSA.",
+      "A sunset date for classical fallback.",
+      "Whether recorded-traffic exposure makes it necessary to rotate or re-protect any trade-secret material in the meantime."
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "mainframe_core-082:P1": {
+    "summary": "Migrate key establishment on mainframe_core-082, a vendor-managed legacy mainframe holding health data, from classical DH/RSA to hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519). Priority is 0.976 and exposure probability is 0.9998. As currently scheduled, the work starts 2031.33 and finishes 2034.51 (p50) or 2035.64 (p90). That start already misses the 2030 deadline, and the p90 finish runs past the NIST IR 8547 2035 disallow date. Recommend approving the action and pulling the start date forward.",
+    "why_now": "The data is harvestable health data with a 32.8-year shelf life, so traffic recorded today must stay confidential into the late 2050s. Classical DH/RSA key exchange is exposed to harvest-now-decrypt-later, and every year of delay adds permanently exposed ciphertext. The schedule has three problems. It starts after the 2030 deprecation deadline (deadline_risk = miss). The p90 finish of 2035.64 is past the 2035 disallow date. The asset is vendor-managed and legacy, and team PQC skill is 0.1, so lead time is long and slippage is likely.",
+    "steps": [
+      "Confirm the crypto inventory across all 106 call sites. Evidence is mixed: DH was found by a rule, while RSA was flagged only by LLM/ML classifiers and is unconfirmed. Identify which sites do key exchange versus RSA key transport versus signatures.",
+      "Engage the vendor immediately. Obtain a written roadmap and dates for X25519MLKEM768 support in a FIPS 140-3 validated module on this platform.",
+      "Assess all 30 dependencies and peers for hybrid-group support, larger-handshake tolerance and their own upgrade timelines.",
+      "Centralize or abstract the crypto call sites where feasible, so that algorithm choice becomes configuration rather than code (crypto agility).",
+      "Arrange training or external PQC expertise to cover the 0.1 skill level.",
+      "Enable X25519MLKEM768 as the preferred group in a test environment, keeping classical fallback. Run interoperability, performance and failure-mode tests.",
+      "Roll out in stages, peer group by peer group. Monitor negotiated groups and handshake failures.",
+      "Once all in-scope peers negotiate hybrid, remove classical-only key exchange and the RSA key-transport paths.",
+      "Separately confirm that signature/authentication migration (ML-DSA, FIPS 204, or SLH-DSA, FIPS 205) is scheduled. It is not covered by this action."
+    ],
+    "target_configuration": "TLS 1.3 (or the platform's equivalent secure channel) with X25519MLKEM768 (codepoint 0x11EC) as the preferred key-exchange group. Classical X25519 is allowed as a temporary fallback for unmigrated peers only. No static RSA key transport and no finite-field DH once migration completes. The implementation should be a vendor-supported, FIPS 140-3 validated ML-KEM-768 module; whether one exists for this platform must be verified with the vendor.",
+    "risks": [
+      "Schedule: current dates miss the 2030 deadline, and the p90 finish exceeds the 2035 disallow date. The true migration effort is unknown (hidden), so the 3.18\u20134.31-year estimate may be optimistic.",
+      "Vendor dependency: hybrid ML-KEM support on this mainframe stack is unconfirmed and may gate the whole timeline.",
+      "Larger handshakes may break legacy middleboxes, fixed-size buffers or older peers. ML-KEM-768 adds a 1184-byte public key and a 1088-byte ciphertext.",
+      "Any RSA key-transport paths cannot simply be hybridized and may need protocol or code changes.",
+      "Inventory uncertainty: the RSA findings come only from LLM/ML classifiers, so scope may be over- or under-stated.",
+      "Low team skill (0.1) raises the risk of misconfiguration.",
+      "Scope gap: quantum-vulnerable signatures remain if they are not migrated separately."
+    ],
+    "rollback": "Keep the prior key-exchange configuration and gate the hybrid group behind a feature flag or config switch. On failure, revert the group preference to the previous classical setting, per peer group where possible. Note that rollback restores harvest-now-decrypt-later exposure for health data, so it should be time-boxed and tracked.",
+    "verification": [
+      "Packet captures or handshake logs show the negotiated group 0x11EC (X25519MLKEM768) for all in-scope connections.",
+      "Monitoring shows no unexpected classical-only negotiations from peers already marked as migrated.",
+      "A rescan of all 106 call sites finds no remaining DH or RSA key transport in migrated paths.",
+      "The vendor provides the FIPS 140-3 validation certificate covering ML-KEM-768 on the deployed module.",
+      "Latency, throughput and handshake failure rates are within agreed thresholds under production-like load.",
+      "Interop tests pass with all 30 dependencies."
+    ],
+    "reviewer_should_check": [
+      "Why the start date is 2031.33. Can resources or vendor engagement move it to now, so the work meets 2030 and stays clear of 2035?",
+      "Has the vendor committed, in writing, to ML-KEM hybrid support and to dates?",
+      "Is the inventory confirmed? In particular, do the RSA findings flagged by LLM/ML stand up to manual review?",
+      "Is a separate ML-DSA/SLH-DSA signature migration scheduled for this asset?",
+      "Are budget and staffing (or external expertise) adequate given 0.1 PQC skill and legacy code of about 99.5k LOC?",
+      "Are there compensating controls for health data in transit until cutover, such as network isolation or reduced exposure?"
+    ],
+    "model": "claude-opus-5-5"
+  },
+  "iot_fleet-080:P1": {
+    "summary": "Approve Phase 1 for iot_fleet-080: replace quantum-vulnerable key establishment with ML-KEM (FIPS 203) via firmware update, using hybrid X25519MLKEM768 where the device stack allows. This is a hardware-bound fleet carrying health data with a 29.7-year shelf life, flagged harvestable (p_exposed 0.98). As scheduled, it misses the 2030 deadline and the 2035 disallow date: start 2032.49, finish p50 2035.56, p90 2037.22. Approval should come with a requirement to pull the start date forward.",
+    "why_now": "Health data with a ~30-year shelf life is a harvest-now-decrypt-later target. Traffic captured today must stay confidential into the 2050s, so every year of delay adds permanently exposed data. The current plan does not finish until after NIST IR 8547's 2035 disallow date, even at p50. Estimated effort is 3.07 years (p50) to 4.73 years (p90). Starting now would land p50 around 2028\u20132029 and p90 near the 2030 deprecation date. Hardware-bound firmware rollouts are slow and hard to compress later. Team PQC skill is high (0.9), so capability is not the bottleneck; scheduling is.",
+    "steps": [
+      "Re-baseline the start date from 2032.49 to the current quarter and re-run the schedule estimate.",
+      "Inventory the 126 crypto call sites and 14 dependencies. Separate key-establishment uses (ECDH/ECDHE) from signature uses (ECDSA). Evidence lists only ECDSA, so ECDH use must be confirmed, not assumed.",
+      "Assess device hardware headroom (flash, RAM, CPU, packet/MTU limits) for ML-KEM-768 and the hybrid X25519MLKEM768 on each hardware revision in the fleet.",
+      "Confirm the TLS/DTLS library in firmware supports X25519MLKEM768, or plan a library upgrade.",
+      "Update backend/gateway endpoints to negotiate the hybrid group first, keeping classical fallback only for not-yet-updated devices, with a sunset date.",
+      "Build and test the firmware on representative hardware, including handshake latency, power draw and fragmentation of the larger ML-KEM key shares and ciphertexts.",
+      "Run a staged OTA rollout (canary, then percentages) with telemetry on handshake success and device health.",
+      "Open a linked action for signatures, since ECDSA was detected: ML-DSA (FIPS 204) for device/peer authentication, plus ML-DSA or SLH-DSA (FIPS 205) for firmware signing. Treat the firmware-signing chain as a priority, because it protects all future updates."
+    ],
+    "target_configuration": "Key establishment: hybrid X25519MLKEM768 in TLS 1.3/DTLS 1.3 wherever device and server stacks support it. Fallback is standalone ML-KEM-768. Use ML-KEM-512 only on hardware revisions proven unable to fit 768, with a documented exception and replacement plan. Disable classical-only ECDHE once fleet update coverage meets the agreed threshold, and before 2030. Signatures (ECDSA) are out of scope for this action and must be tracked separately with ML-DSA / SLH-DSA.",
+    "risks": [
+      "Schedule as planned violates the 2035 disallow date and leaves long-lived health data harvestable for years.",
+      "Hardware-bound devices may lack memory, CPU or bandwidth for ML-KEM-768 or hybrid; some units may need hardware replacement, which extends the timeline beyond the estimate.",
+      "Scope mismatch: evidence shows ECDSA (signatures) while the target addresses only KEM. Signatures, including the firmware-update signing chain, stay quantum-vulnerable unless a separate action covers them.",
+      "OTA failures could brick devices or strand them on old firmware without a recovery path.",
+      "Larger handshakes may cause fragmentation or timeouts on constrained or lossy links.",
+      "The true migration duration is unknown, and the p90 of 4.73 years shows high estimate uncertainty.",
+      "Choosing ML-KEM-512 gives a lower security margin (category 1) for data needing ~30 years of confidentiality."
+    ],
+    "rollback": "Keep the classical ECDHE group enabled on the server side during rollout so devices that roll back still connect. Stage firmware with A/B partitions or an equivalent dual-image scheme and an automatic revert on failed boot or handshake. Halt the rollout at the canary stage if handshake success or device health drops below agreed thresholds. Rolling back does not undo exposure of previously harvested traffic; it only restores availability.",
+    "verification": [
+      "Packet captures or server logs show the negotiated group is X25519MLKEM768 (or ML-KEM-768) for updated devices.",
+      "Fleet telemetry reports the percentage of devices on PQC-capable firmware, with handshake success rates at or above baseline.",
+      "Classical-only key exchange is rejected by servers after the sunset date.",
+      "Re-scan of the 126 call sites shows no remaining classical-only key establishment paths.",
+      "Performance tests on each hardware revision stay within latency, memory and power budgets.",
+      "The revised schedule shows p90 finish at or before 2030, or a documented, approved exception."
+    ],
+    "reviewer_should_check": [
+      "Is approval conditioned on moving the start date forward from 2032.49? Approving as scheduled accepts a known miss of both 2030 and 2035.",
+      "Has ECDH/ECDHE use actually been confirmed? Evidence lists only ECDSA.",
+      "Is a separate signature-migration action (ML-DSA/SLH-DSA), especially for firmware signing, filed and prioritized?",
+      "Has device hardware headroom been verified for ML-KEM-768/hybrid, and is ML-KEM-512 use limited and justified?",
+      "Is a safe OTA recovery mechanism confirmed on all hardware revisions?",
+      "Is there a sunset date for classical fallback on the server side?",
+      "Do health-data regulatory and retention obligations require documenting the interim exposure?"
+    ],
+    "model": "claude-opus-5-5"
+  }
+}

@@ -8,9 +8,13 @@ Mosca: an asset is exposed when  x + y > z
 z is uncertain, so we treat it as a probability distribution and report
 P(x + y > z) for each asset, plus the expected "exposure window" in years.
 
-The default z distribution is a PLACEHOLDER cumulative curve. Replace
-DEFAULT_CRQC_CDF with the figures from the Global Risk Institute
-"Quantum Threat Timeline Report 2025" before citing results in the paper.
+The default z distribution comes from the Global Risk Institute "Quantum Threat
+Timeline Report 2025" (evolutionQ, 26 experts; Appendix A.4 raw counts). The
+report averages each expert's answer under an optimistic (top of the chosen
+likelihood bin) and a pessimistic (bottom of the bin) reading; we also use the
+midpoint of the two. Survey horizons are counted from 2025 and re-based to the
+run date. The report has no figure beyond 30 years ("more than 30 years, if
+ever"), so we assume the remaining probability arrives linearly by year 50.
 """
 from __future__ import annotations
 
@@ -18,17 +22,31 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-# Years from now -> cumulative probability a CRQC exists by then.
-# PLACEHOLDER values: swap in the GRI 2025 survey numbers.
-DEFAULT_CRQC_CDF: dict[float, float] = {
-    0: 0.0,
-    5: 0.10,
-    10: 0.35,
-    15: 0.60,
-    20: 0.78,
-    30: 0.92,
-    40: 1.0,
+SURVEY_YEAR = 2025
+# Horizon (years after 2025) -> averaged cumulative P(CRQC breaks RSA-2048 in 24h).
+# Recomputed from the Appendix A.4 counts; matches the report's ~15%/49% (optimistic,
+# 5/10 y) and ~28%/51%/69% (pessimistic, 10/15/20 y).
+GRI_2025 = {
+    "optimistic": {5: 0.147, 10: 0.489, 15: 0.702, 20: 0.864, 30: 0.927},
+    "pessimistic": {5: 0.052, 10: 0.276, 15: 0.510, 20: 0.685, 30: 0.811},
 }
+GRI_2025["midpoint"] = {h: round((GRI_2025["optimistic"][h] + GRI_2025["pessimistic"][h]) / 2, 4)
+                        for h in GRI_2025["optimistic"]}
+TAIL_YEAR = 50  # assumption: all remaining probability by 50 years after the survey
+
+
+def gri_cdf(scenario: str = "midpoint", now: float = 2026.9) -> dict[float, float]:
+    """GRI 2025 curve as {years from `now`: cumulative probability}."""
+    pts = {0.0: 0.0}
+    for h, p in GRI_2025[scenario].items():
+        t = SURVEY_YEAR + h - now
+        if t > 0:
+            pts[round(t, 2)] = p
+    pts[round(SURVEY_YEAR + TAIL_YEAR - now, 2)] = 1.0
+    return pts
+
+
+DEFAULT_CRQC_CDF: dict[float, float] = gri_cdf("midpoint")
 
 # Algorithms Shor's algorithm breaks (public-key layer).
 QUANTUM_VULNERABLE = {"RSA", "ECDSA", "ECDH", "DH", "DSA", "X25519", "ED25519"}

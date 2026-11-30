@@ -21,7 +21,7 @@ from .discover import CryptoLineClassifier, save_findings, scan_tree, to_cbom
 from .govern import ApprovalQueue, AuditLog, model_card
 from .migrate import build_plan
 from .migration_time import MigrationTimeModel
-from .score import Asset, ThreatTimeline, rank_assets
+from .score import Asset, ThreatTimeline, gri_cdf, rank_assets
 from .synth import make_assets, make_line_corpus, write_org_tree
 
 NOW = 2026.9  # late Nov 2026
@@ -50,18 +50,36 @@ def _plan_stats(plan) -> dict:
     return st
 
 
+def _scenario_sweep(assets, by_asset, y_pred, seed) -> dict:
+    """How exposure changes under the GRI optimistic / midpoint / pessimistic readings."""
+    out = {}
+    for sc in ("optimistic", "midpoint", "pessimistic"):
+        tl = ThreatTimeline(gri_cdf(sc, NOW), seed=seed)
+        med = float(np.median(tl.sample()))
+        sc_scores = rank_assets([Asset(r.name, sorted(by_asset.get(r.name, [])), r.shelf_life_years,
+                                       y_pred[r.name][1], exposed_to_capture=r.harvestable, usage=r.usage)
+                                 for r in assets], tl)
+        out[sc] = {"median_years_to_crqc": round(med, 1),
+                   "crqc_year_median": round(NOW + med, 1),
+                   "assets_p_exposed_ge_0_5": sum(s.p_exposed >= 0.5 for s in sc_scores),
+                   "assets_p_exposed_ge_0_9": sum(s.p_exposed >= 0.9 for s in sc_scores),
+                   "retention_flags": sum(1 for r in assets if by_asset.get(r.name, set()) - {"ML-KEM"}
+                                          and r.harvestable and r.shelf_life_years >= med)}
+    return out
+
+
 def _precision_at_k(ranked_names, truly_exposed, k):
     return round(len(set(ranked_names[:k]) & truly_exposed) / k, 3)
 
 
 def run(out: str | Path, n_assets: int = 120, seed: int = 42, use_llm: bool = False,
-        capacity: int = 3, crqc_cdf: dict | None = None, n_briefs: int = 10) -> dict:
+        capacity: int = 3, timeline_scenario: str = "midpoint", n_briefs: int = 10) -> dict:
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     log = AuditLog(out / "audit_log.jsonl")
-    timeline = ThreatTimeline(crqc_cdf, seed=seed)
+    timeline = ThreatTimeline(gri_cdf(timeline_scenario, NOW), seed=seed)
     z = timeline.sample()
     median_z = float(np.median(z))
 
@@ -179,7 +197,9 @@ def run(out: str | Path, n_assets: int = 120, seed: int = 42, use_llm: bool = Fa
                  "retention_flags": len({a.asset for a in plan if a.retention_flag})},
         "capacity_sweep": {c: _plan_stats(build_plan(scores, records, y_pred, NOW, c, median_z))
                            for c in (3, 10, 25, 50, 1000)},
-        "threat_timeline_median_years": round(median_z, 1),
+        "threat_timeline": {"source": "GRI Quantum Threat Timeline Report 2025", "scenario": timeline_scenario,
+                            "median_years_from_now": round(median_z, 1)},
+        "timeline_scenarios": _scenario_sweep(assets, by_asset, y_pred, seed),
         "llm_review_calls": reviewer.calls if reviewer else 0,
         "llm_briefs": len(briefs),
     }
@@ -228,8 +248,13 @@ def _report(m, scores, plan, records, y_pred, briefs=None) -> str:
         L.append(f"| {'unlimited' if int(c) >= 1000 else c} | {a['ok']} / {a['at_risk']} / {a['miss']} | "
                  f"{b['ok']} / {b['at_risk']} / {b['miss']} |")
     L += ["", f"{m['plan']['retention_flags']} assets hold data whose shelf life alone exceeds the median "
-          f"threat estimate ({m['threat_timeline_median_years']} years). Migration cannot protect what is "
+          f"threat estimate ({m['threat_timeline']['median_years_from_now']} years, GRI 2025 {m['threat_timeline']['scenario']}). Migration cannot protect what is "
           "already harvested, so these need a retention decision.", "",
+          "## Sensitivity to the GRI 2025 threat timeline", "",
+          "| Reading of the survey | Median CRQC year | Assets P>=0.5 | Assets P>=0.9 | Retention flags |",
+          "|---|---|---|---|---|",
+          *[f"| {k} | {v['crqc_year_median']} | {v['assets_p_exposed_ge_0_5']} | {v['assets_p_exposed_ge_0_9']} | "
+            f"{v['retention_flags']} |" for k, v in m["timeline_scenarios"].items()], "",
           "## Govern", "",
           f"{len(plan)} actions are waiting for human approval. Every AI recommendation is in the "
           "hash-chained `audit_log.jsonl`; see `model_card.json` for the NIST AI RMF mapping.", ""]
@@ -249,6 +274,8 @@ def main():
     ap.add_argument("--assets", type=int, default=120)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--capacity", type=int, default=3, help="migrations the org can run in parallel")
+    ap.add_argument("--timeline", default="midpoint", choices=["optimistic", "midpoint", "pessimistic"],
+                    help="reading of the GRI 2025 expert survey used for z")
     ap.add_argument("--no-llm", action="store_true", help="skip the Claude layer even if a key is set")
     ap.add_argument("--briefs", type=int, default=10, help="Claude approval briefs to write (top phase-1 actions)")
     a = ap.parse_args()
@@ -256,7 +283,7 @@ def main():
     use_llm = not a.no_llm and credentials_available()
     if not a.no_llm and not use_llm:
         print("No Anthropic credentials found (set ANTHROPIC_API_KEY); running classic ML only.")
-    res = run(a.out, a.assets, a.seed, use_llm, a.capacity, n_briefs=a.briefs)
+    res = run(a.out, a.assets, a.seed, use_llm, a.capacity, a.timeline, n_briefs=a.briefs)
     print(json.dumps(res["metrics"], indent=2))
 
 

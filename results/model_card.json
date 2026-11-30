@@ -71,11 +71,11 @@
         ]
       ],
       "ranking": {
-        "truly_exposed_assets": 36,
-        "k": 36,
-        "precision_at_k_ai": 0.944,
-        "precision_at_k_shelf_life_only": 0.694,
-        "precision_at_k_random": 0.298,
+        "truly_exposed_assets": 44,
+        "k": 44,
+        "precision_at_k_ai": 0.955,
+        "precision_at_k_shelf_life_only": 0.636,
+        "precision_at_k_random": 0.363,
         "spearman_ai": 0.968,
         "spearman_shelf_life_only": 0.393
       },
@@ -92,7 +92,7 @@
           "miss": 32
         },
         "parallel_capacity": 3,
-        "retention_flags": 28
+        "retention_flags": 33
       },
       "capacity_sweep": {
         "3": {
@@ -161,7 +161,34 @@
           }
         }
       },
-      "threat_timeline_median_years": 13.1,
+      "threat_timeline": {
+        "source": "GRI Quantum Threat Timeline Report 2025",
+        "scenario": "midpoint",
+        "median_years_from_now": 10.8
+      },
+      "timeline_scenarios": {
+        "optimistic": {
+          "median_years_to_crqc": 8.4,
+          "crqc_year_median": 2035.3,
+          "assets_p_exposed_ge_0_5": 50,
+          "assets_p_exposed_ge_0_9": 21,
+          "retention_flags": 42
+        },
+        "midpoint": {
+          "median_years_to_crqc": 10.8,
+          "crqc_year_median": 2037.7,
+          "assets_p_exposed_ge_0_5": 46,
+          "assets_p_exposed_ge_0_9": 13,
+          "retention_flags": 33
+        },
+        "pessimistic": {
+          "median_years_to_crqc": 12.9,
+          "crqc_year_median": 2039.8,
+          "assets_p_exposed_ge_0_5": 40,
+          "assets_p_exposed_ge_0_9": 10,
+          "retention_flags": 29
+        }
+      },
       "llm_review_calls": 18,
       "llm_briefs": 10
     },

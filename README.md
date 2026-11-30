@@ -32,7 +32,7 @@ python -m pqcmigrate.pipeline --out results --no-llm   # offline, classic ML onl
 python -m pytest -q                                    # 15 tests, offline (Claude is mocked)
 ```
 
-Options: `--assets 120`, `--seed 42`, `--capacity 3` (the number of migrations run in parallel), and `--briefs 10` (the number of Claude briefs to write).
+Options: `--assets 120`, `--seed 42`, `--capacity 3` (the number of migrations run in parallel), and `--briefs 10` (the number of Claude briefs to write), and `--timeline midpoint|optimistic|pessimistic`.
 
 A full run with Claude takes about 7 minutes: 18 review calls and 10 briefs.
 
@@ -41,7 +41,7 @@ The run writes these files to `results/`: `report.md`, `evaluation.json`, `score
 ## Assumptions to state in the paper
 
 * **All data is synthetic and seeded.** The organization, the code, past migrations and the ground truth are all generated in `synth.py`. The test code uses phrasing the classifier never saw in training, so its score is not inflated by memorization.
-* **Threat timeline (z) is a placeholder.** `DEFAULT_CRQC_CDF` in `score.py` must be replaced with the Global Risk Institute 2025 survey figures before you cite the numbers.
+* **Threat timeline (z) comes from the GRI Quantum Threat Timeline Report 2025** (26 experts; Appendix A.4 counts). The model uses the report's optimistic and pessimistic averages and their midpoint (the default). Choose one with `--timeline`. Survey horizons are counted from 2025. The report gives nothing past 30 years, so the model assumes the remaining probability arrives by year 50. Every run also reports how the results shift across all three readings.
 * **Migration-time calibration.** The median system takes about 2.5 years to migrate. The factors that drive this are in `synth._true_y`.
 * **The ranking evaluation measures robustness.** The "true" ranking uses the same Mosca scoring with the true algorithms and true *y*. So the comparison shows how much the AI's discovery and estimation errors change priorities. It does not validate Mosca's inequality itself.
 * **IR 8547 dates come from the initial public draft.**

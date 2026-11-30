@@ -18,13 +18,13 @@ Migration-time model MAE: 0.987 years vs 2.034 for a median-only baseline. P90 e
 
 Top drivers: n_dependencies, crypto_call_sites, log_loc_k, legacy, team_pqc_skill
 
-Ranking (36 assets truly exposed, P >= 0.5):
+Ranking (44 assets truly exposed, P >= 0.5):
 
 | Ranking method | Precision@k | Spearman vs true priority |
 |---|---|---|
-| AI model | 0.944 | 0.968 |
-| Shelf life only | 0.694 | 0.393 |
-| Random | 0.298 | n/a |
+| AI model | 0.955 | 0.968 |
+| Shelf life only | 0.636 | 0.393 |
+| Random | 0.363 | n/a |
 
 ### Top 10 assets
 
@@ -35,11 +35,11 @@ Ranking (36 assets truly exposed, P >= 0.5):
 | 3 | backup_archive-054 | health | 47.6 | 1.4 | 1.00 | RSA |
 | 4 | email_gateway-069 | health | 45.0 | 3.9 | 1.00 | ECDSA, RSA |
 | 5 | email_gateway-053 | health | 44.1 | 3.3 | 1.00 | ECDSA, RSA |
-| 6 | email_gateway-055 | health | 38.1 | 3.2 | 1.00 | ECDSA, RSA |
-| 7 | vpn_gateway-022 | health | 34.7 | 6.4 | 1.00 | DH, ECDSA |
-| 8 | vpn_gateway-011 | trade_secret | 37.9 | 2.5 | 1.00 | DH, ECDSA |
-| 9 | mainframe_core-082 | health | 32.8 | 7.2 | 1.00 | DH, RSA |
-| 10 | iot_fleet-080 | health | 29.7 | 7.9 | 0.98 | ECDSA |
+| 6 | email_gateway-055 | health | 38.1 | 3.2 | 0.95 | ECDSA, RSA |
+| 7 | vpn_gateway-022 | health | 34.7 | 6.4 | 0.95 | DH, ECDSA |
+| 8 | vpn_gateway-011 | trade_secret | 37.9 | 2.5 | 0.95 | DH, ECDSA |
+| 9 | mainframe_core-082 | health | 32.8 | 7.2 | 0.95 | DH, RSA |
+| 10 | iot_fleet-080 | health | 29.7 | 7.9 | 0.93 | ECDSA |
 
 ## Migrate
 
@@ -53,7 +53,15 @@ Deadline outlook by number of migrations run in parallel (ok / at risk / miss):
 | 50 | 19 / 19 / 37 | 29 / 3 / 0 |
 | unlimited | 32 / 22 / 21 | 29 / 3 / 0 |
 
-28 assets hold data whose shelf life alone exceeds the median threat estimate (13.1 years). Migration cannot protect what is already harvested, so these need a retention decision.
+33 assets hold data whose shelf life alone exceeds the median threat estimate (10.8 years, GRI 2025 midpoint). Migration cannot protect what is already harvested, so these need a retention decision.
+
+## Sensitivity to the GRI 2025 threat timeline
+
+| Reading of the survey | Median CRQC year | Assets P>=0.5 | Assets P>=0.9 | Retention flags |
+|---|---|---|---|---|
+| optimistic | 2035.3 | 50 | 21 | 42 |
+| midpoint | 2037.7 | 46 | 13 | 33 |
+| pessimistic | 2039.8 | 40 | 10 | 29 |
 
 ## Govern
 
@@ -63,71 +71,71 @@ Deadline outlook by number of migrations run in parallel (ok / at risk / miss):
 
 **mainframe_core-098:P1** (claude-opus-5-5)
 
-Approve Phase 1 for mainframe_core-098: replace quantum-vulnerable key establishment (DH and RSA, detected by rule, LLM and ML scanners) with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519). The asset holds health data with a 49-year shelf life, is marked harvestable, and has p_exposed=1.0. It is legacy and vendor-managed, with 39 crypto call sites and 78 dependencies. The estimated effort is 2.95 years at p50 and 4.42 years at p90.
+Approve Phase 1 for mainframe_core-098: replace quantum-vulnerable key establishment (DH and RSA detected) with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519). The asset holds health data with a 49-year shelf life, is harvestable and fully exposed (p_exposed=1.0), so recorded traffic is at harvest-now-decrypt-later risk today. Priority 0.9957. The estimated P50 finish is 2029.85, just inside the 2030 deprecation date. The P90 finish is 2031.32, which misses it. Status: at_risk.
 
-*Target:* TLS 1.3 (or the vendor-equivalent channel) with X25519MLKEM768 as the preferred key-exchange group, per FIPS 203 ML-KEM-768 combined with X25519. Classical-only groups are allowed only as a logged, time-boxed fallback for peers listed in the dependency inventory. All DH and RSA key transport is removed from key establishment. Signature/certificate migration to ML-DSA or SLH-DSA is deferred to a later phase.
+*Target:* Key establishment: TLS 1.3 (or vendor equivalent) negotiating the X25519MLKEM768 hybrid group (ML-KEM-768 per FIPS 203 combined with X25519) as first preference. Classical fallback is permitted only temporarily, is logged, and is scheduled for removal before 2030. Static RSA key transport and finite-field DH are to be eliminated. Use a FIPS 140-3 validated module where available (must be verified with the vendor).
 
 *Steps:*
-1. Confirm the inventory: verify all 39 crypto call sites and identify which use DH versus RSA for key establishment and which use RSA for signatures. Signatures are out of scope for this phase.
-2. Engage the vendor: obtain a written roadmap and dates for FIPS 203 ML-KEM / X25519MLKEM768 support in the mainframe TLS/crypto stack, and confirm FIPS 140-3 validation status of the module.
-3. Map the 78 dependencies and peers (usage=both: inbound and outbound) and record each one's hybrid KEX readiness.
-4. Enable X25519MLKEM768 as the preferred group, with classical fallback kept temporarily for non-ready peers, behind a configuration flag in a non-production environment.
-5. Run interoperability, performance and message-size tests (larger key shares and ciphertexts, possible MTU/buffer limits on legacy paths).
-6. Roll out in stages, starting with the highest-volume external or harvestable links. Monitor the negotiated groups.
-7. Track classical-only fallback connections and set a retirement date for them before 2030.
-8. Arrange PQC training or vendor support to address low team skill (0.35).
+1. Confirm the crypto inventory: verify the DH and RSA findings (rule/ML/LLM evidence) at all 39 call sites and classify each as key exchange, key transport or signature. Only key establishment is in scope for this phase.
+2. Engage the vendor: obtain a written roadmap and version that supports X25519MLKEM768 (TLS 1.3 hybrid group / FIPS 203 implementation), plus its FIPS 140-3 validation status.
+3. Map the 78 dependencies and peers to identify which clients and partners can negotiate the hybrid group, and decide the fallback policy for those that cannot.
+4. Stand up a test environment and enable X25519MLKEM768 as the preferred group, keeping classical fallback during the transition.
+5. Performance and compatibility test: measure handshake size and latency, check middlebox and MTU issues, and confirm interop with key peers.
+6. Close the skill gap: train the team or contract PQC expertise before rollout.
+7. Roll out in stages, starting with the highest-volume or most sensitive health-data channels, with monitoring of negotiated groups.
+8. Set a date to retire classical-only key exchange and enforce it no later than 2030.
+9. Raise a follow-on action to plan the signature/certificate migration (ML-DSA/SLH-DSA) for the RSA signature uses, which this phase does not cover.
 
 *Reviewer should check:*
-- Whether the vendor has committed to ML-KEM support and on what dates.
-- Whether the 2026.9 start is resourced, given the deadline margin is only about 0.15 years at p50.
-- Whether the RSA findings are key transport or signatures, to confirm the scope split.
-- That the dependency and peer readiness list covers both inbound and outbound usage.
-- The fallback policy and its sunset date before 2030.
-- A contingency plan if p90 materializes, such as compensating controls (network segmentation, encrypted tunnels with PQC) for health data links.
+- Is the 2026.9 start realistic, or can it be pulled earlier given the 2030 deadline and the at_risk status?
+- Has the vendor committed in writing to hybrid ML-KEM support and a delivery date?
+- Have the DH and RSA findings been confirmed, and how many call sites are key establishment versus signatures?
+- Is there a funded plan for the RSA signature migration (ML-DSA/SLH-DSA)?
+- What fallback policy applies to peers that cannot do hybrid, and what is the cutoff date?
+- Is skilled PQC support resourced, given the team skill score of 0.35?
+- Have health-data regulatory and compliance stakeholders been informed of the residual harvest risk on past traffic?
 
 **database-083:P1** (claude-opus-5-5)
 
-Approve Phase 1 for database-083: replace RSA-based key exchange with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519) on the database's key-establishment paths. The asset holds health data with a 48.2-year shelf life, is flagged harvestable, and p_exposed is 1.0. Planned start is 2026.9. Estimated duration is 2.88 years at p50 and 3.18 at p90, giving finish dates of 2029.78 (p50) and 2030.08 (p90) against a 2030 deadline. The action is rated at_risk.
+Approve Phase 1 for database-083: replace RSA-based key establishment with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519) on the database's key-exchange paths. The asset holds health data with a 48.2-year shelf life. It is harvestable, and exposure is assessed at p=1.0. Estimated effort is 2.88 years (p50) to 3.18 years (p90). Starting 2026.9, that gives a finish of 2029.78 (p50) or 2030.08 (p90), against a 2030 deadline. The schedule is at risk, with the p90 finish overrunning the deadline.
 
-*Target:* TLS 1.3 on all database connections, including client, replication and backup paths, using X25519MLKEM768 as the preferred and eventually required key-exchange group. RSA key transport is disabled. Server and client libraries must have FIPS 203-conformant ML-KEM-768. Certificates and signatures are unchanged in this phase.
+*Target:* Key establishment uses the hybrid X25519MLKEM768 group (ML-KEM-768 per FIPS 203 combined with X25519) on all database connections: client, replication, backup and admin. TLS 1.3 only for these channels. RSA key transport is disabled. Classical-only groups are permitted temporarily as a monitored fallback and removed before 2030. Authentication and signatures stay as they are for now, pending a later ML-DSA (FIPS 204) phase.
 
 *Steps:*
-1. Inventory all 144 crypto call sites and 76 dependencies. Confirm which use RSA for key establishment (evidence: RSA flagged by both LLM and rule-based detection) and which use it for signatures or at-rest encryption, which are out of scope for this action.
-2. Confirm that the TLS/driver stack on both the server and every client supports the X25519MLKEM768 named group, or identify which libraries need upgrading.
-3. Enable hybrid X25519MLKEM768 key exchange on server listeners, initially alongside the existing groups. Prefer TLS 1.3 with ECDHE-only key exchange and remove RSA key transport.
-4. Migrate client connections (application services, replication links, backup and admin tooling) in waves, prioritizing paths that carry health data over untrusted networks.
-5. Once all clients negotiate the hybrid group, remove RSA key-exchange suites and classical-only groups from the server configuration.
-6. Record the crypto inventory update and keep configuration crypto-agile for future parameter changes.
+1. Inventory all 144 crypto call sites and 76 dependencies. Confirm which perform RSA key exchange and which perform RSA signatures or certificates; signatures are out of scope for this phase. Evidence for RSA comes from both the llm and rule detectors, so validate it manually.
+2. Identify the TLS/crypto libraries and versions in use. Upgrade to versions that support the X25519MLKEM768 hybrid group, for example OpenSSL 3.5+ or BoringSSL/AWS-LC builds with ML-KEM.
+3. Enable X25519MLKEM768 as the preferred group on the server and client connection paths: client drivers, replication, backup and admin channels. Keep a classical fallback during rollout.
+4. Update any application-level RSA key wrapping or key transport identified in step 1 to a hybrid KEM construction.
+5. Roll out in staged rings: test, then replicas, then primary. Monitor handshake failures, latency and packet size (larger ClientHello).
+6. Once all peers negotiate the hybrid group, remove RSA key transport and non-hybrid groups from the allowed configuration.
 
 *Reviewer should check:*
-- Whether the 2026.9 start is resourced. Given the at_risk status, consider extra staffing or earlier start to pull p90 under 2030.
-- Whether the database stack and client drivers support the hybrid group today, since this is not stated in the asset data.
-- That the scope covers replication, backup and internal links, not only client-facing ports.
-- Whether separate actions exist for any RSA signature or at-rest encryption uses found during inventory.
-- Compliance requirements for health data, such as FIPS-validated modules, that constrain library choice.
+- Whether the 2026.9 start is resourced and committed, given the at-risk deadline and p90 overrun; consider adding capacity or parallelising.
+- Whether a confirmed inventory of RSA usage shows key exchange versus signatures, since the evidence comes from automated detectors.
+- Whether library and driver support for X25519MLKEM768 has been verified across all dependencies.
+- Whether there is a plan for previously harvested or stored health data, given the 48.2-year shelf life.
+- Whether a follow-on phase is scheduled for ML-DSA/SLH-DSA authentication before 2035.
 
 **backup_archive-054:P1** (claude-opus-5-5)
 
-Approve Phase 1 for backup_archive-054: replace RSA-based key establishment with hybrid X25519MLKEM768 (FIPS 203 ML-KEM-768 + X25519). The asset is a vendor-managed health-data backup archive. Its data has a 47.6-year shelf life, it is harvestable (p_exposed 1.0), and both LLM and rule-based scans found RSA. It has 19 crypto call sites across 19 dependencies. Estimated effort is 0.33 years at p50 and 1.42 years at p90. Planned start is 2026.9, with finish at 2027.23 (p50) or 2028.32 (p90), ahead of the 2030 deprecation deadline.
+Approve Phase 1 migration of backup_archive-054 (vendor-managed health-data backup archive, RSA-based key exchange detected by both rule and LLM scanners) to hybrid X25519MLKEM768 key establishment (FIPS 203 ML-KEM-768 + X25519). Estimated effort is 0.33 yr (p50) to 1.42 yr (p90). Planned start is 2026.9 with finish at 2027.23 (p50) or 2028.32 (p90), well ahead of the 2030 deprecation deadline. Priority is 0.991.
 
-*Target:* All key establishment for backup_archive-054 uses hybrid X25519MLKEM768 (ML-KEM-768 per FIPS 203 combined with X25519). This applies to backup transport such as TLS 1.3, using the vendor-supported hybrid group, and, where the vendor supports it, to at-rest key wrapping. RSA key transport is disabled after cutover. Symmetric data encryption is AES-256 or stronger (to be verified). Signature and certificate migration to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) is handled in a later phase.
+*Target:* Key establishment: X25519MLKEM768 hybrid (ML-KEM-768 per FIPS 203 combined with X25519) on all backup transport and key-encapsulation paths. RSA key exchange disabled once all peers are migrated. Fallbacks are logged and time-boxed. Signatures and authentication are out of scope for this action (separate ML-DSA/SLH-DSA phase).
 
 *Steps:*
-1. Confirm the vendor's PQC roadmap and get written confirmation that X25519MLKEM768 (or an equivalent hybrid ML-KEM-768 mode) is supported in the backup product, agent and storage transport, including version numbers.
-2. Inventory all 19 crypto call sites and 19 dependencies. Classify each RSA use as key transport/encryption or as signatures, certificates or authentication; signatures are out of scope for this phase.
-3. Determine where RSA protects data: in-transit TLS to the archive, RSA-wrapped data-encryption keys at rest, or both. Plan hybrid KEM key wrapping for at-rest key encapsulation if the vendor supports it.
-4. Upgrade the vendor components and crypto libraries in a staging environment and enable the X25519MLKEM768 group as preferred, with classical fallback temporarily allowed for interoperability testing.
-5. Run backup and restore tests in staging, including restores of archives created before the change, and measure handshake and throughput overhead.
-6. Roll out to production in stages, then disable RSA key-transport cipher suites once all clients negotiate the hybrid group.
-7. Re-wrap stored data-encryption keys under the hybrid scheme if feasible. Record which existing archives remain RSA-protected and therefore stay harvest-exposed.
-8. Update the crypto inventory and evidence records for backup_archive-054.
+1. Confirm with the vendor that a supported release offers X25519MLKEM768 (or an equivalent FIPS 203 hybrid) for the backup transport and key-wrapping paths. Obtain timeline and contractual commitment.
+2. Inventory all 19 crypto call sites and 19 dependencies. Map each RSA key-exchange or key-wrap use: transport, archive encryption keys, and replication.
+3. Stand up a staging environment. Enable hybrid key exchange with classical fallback disabled for internal peers and allowed only where an unmigrated dependency forces it (log every fallback).
+4. Test backup and restore end to end, including restore of existing RSA-wrapped archives.
+5. Roll out in waves to production backup targets, monitoring handshake failures and throughput.
+6. Plan follow-on work: re-wrap or re-encrypt retained archive keys under the hybrid/PQ scheme, because existing RSA-protected backups remain harvestable. This should be a separate tracked action if it is out of scope here.
 
 *Reviewer should check:*
-- The vendor has committed in writing to hybrid ML-KEM support, with dates consistent with the 2028.32 p90 finish.
-- Scope: whether at-rest key wrapping is included or only transport. If only transport, decide on a plan for the existing long-retention health archives.
-- Health-data regulatory and retention requirements, such as HIPAA or local equivalents, are satisfied during the change, including audit logging.
-- Rollback and fallback windows are time-bounded so classical-only key exchange does not persist.
-- The re-encryption and re-wrapping policy for historical archives, given the 47.6-year shelf life.
-- Whether the 1.42-year p90 estimate is credible given 19 dependencies and the team skill of 0.82; the true effort is unknown.
+- Vendor written confirmation of hybrid ML-KEM support, FIPS 140-3 module status, and release dates.
+- Whether re-protection of existing retained RSA-wrapped archives is scoped, here or in a linked action, given the 47.6-year shelf life.
+- That the 19 dependencies have been checked for hybrid compatibility. The asset data gives only counts, not which dependencies support hybrid.
+- That RSA usage is actually key exchange or key wrap and not signatures. Evidence comes from automated scanners and should be confirmed.
+- That restore-test and rollback criteria are defined before production waves begin.
+- That the estimate is credible: the true migration effort is unknown, and the p90 is about 4x the p50.
 
 All 10 briefs are in `briefs.json`.

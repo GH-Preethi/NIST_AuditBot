@@ -5577,7 +5577,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.93
+    "confidence": 0.9
   },
   {
     "asset": "backup_archive-005",
@@ -5587,7 +5587,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.93
+    "confidence": 0.9
   },
   {
     "asset": "backup_archive-013",
@@ -5597,7 +5597,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.93
+    "confidence": 0.9
   },
   {
     "asset": "backup_archive-026",
@@ -5807,7 +5807,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "backup_archive-107",
@@ -5827,7 +5827,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "code_signing-007",
@@ -5837,7 +5837,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "code_signing-007",
@@ -5847,7 +5847,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "code_signing-008",
@@ -5857,7 +5857,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "code_signing-008",
@@ -5867,7 +5867,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "code_signing-036",
@@ -6037,7 +6037,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.9
   },
   {
     "asset": "email_gateway-040",
@@ -6047,7 +6047,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.9
   },
   {
     "asset": "email_gateway-040",
@@ -6057,7 +6057,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.9
   },
   {
     "asset": "email_gateway-040",
@@ -6067,7 +6067,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.9
   },
   {
     "asset": "email_gateway-053",
@@ -6137,7 +6137,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.9
+    "confidence": 0.93
   },
   {
     "asset": "email_gateway-091",
@@ -6197,7 +6197,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "iot_fleet-074",
@@ -6207,7 +6207,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "iot_fleet-074",
@@ -6217,7 +6217,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "iot_fleet-074",
@@ -6227,7 +6227,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "iot_fleet-110",
@@ -6487,7 +6487,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "partner_api-099",
@@ -6497,7 +6497,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "partner_api-099",
@@ -6507,7 +6507,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "partner_api-103",
@@ -6517,7 +6517,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "partner_api-103",
@@ -6527,7 +6527,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "partner_api-103",
@@ -6537,7 +6537,7 @@
     "algorithm": "ML-KEM",
     "usage": "key_exchange",
     "method": "llm",
-    "confidence": 0.92
+    "confidence": 0.93
   },
   {
     "asset": "pki_root_ca-020",
@@ -6587,7 +6587,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "pki_root_ca-087",
@@ -6597,7 +6597,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "pki_root_ca-087",
@@ -6607,7 +6607,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "pki_root_ca-087",
@@ -6617,7 +6617,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "pki_root_ca-090",
@@ -6627,7 +6627,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "pki_root_ca-090",
@@ -6637,7 +6637,7 @@
     "algorithm": "RSA",
     "usage": "both",
     "method": "llm",
-    "confidence": 0.98
+    "confidence": 0.97
   },
   {
     "asset": "pki_root_ca-104",

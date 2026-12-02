@@ -151,7 +151,7 @@ c[4].metric("Retention decisions", m["plan"]["retention_flags"],
             help="Shelf life alone exceeds the median time to a quantum computer")
 
 tabs = st.tabs(["① Discover", "② Risk score", "③ Migration plan", "④ Approvals", "⑤ Timeline sensitivity",
-                "⑥ Evidence for the paper"])
+                "⑥ Evidence for the paper", "⑦ Real-code scans"])
 
 # ---------------------------------------------------------------- Discover
 with tabs[0]:
@@ -385,13 +385,28 @@ with tabs[5]:
     sheets = sorted(ROOT.glob("real_code_eval/*/review_sheet.csv"))
     if sheets:
         from pqcmigrate.scan import grade
-        st.markdown("**Real open-source code** (hand-labelled sample; see README for who labelled it)")
-        try:
-            g = grade([str(s) for s in sheets])
+        done, pending = [], []
+        for sh in sheets:
+            rows = list(csv.DictReader(open(sh, newline="", encoding="utf-8")))
+            n_lab = sum(1 for r in rows if (r.get("truth") or "").strip())
+            (done if rows and n_lab == len(rows) else pending).append((sh, n_lab, len(rows)))
+        st.markdown("**Real open-source code** (hand-labelled samples; see README for who labelled them)")
+        def has_claude(sh):
+            return any((r.get("claude") or "").strip() for r in csv.DictReader(open(sh, newline="", encoding="utf-8")))
+
+        with_c = [sh for sh, _, _ in done if has_claude(sh)]
+        without_c = [sh for sh, _, _ in done if not has_claude(sh)]
+        if done:
+            # Compare all methods on the same lines: use only sheets that have Claude's column when any do.
+            base = with_c or [sh for sh, _, _ in done]
+            g = grade([str(sh) for sh in base])
+            st.caption("Projects in this chart: " + ", ".join(sh.parent.name for sh in base)
+                       + (f" · without Claude yet (left out so every bar uses the same lines): "
+                          + ", ".join(sh.parent.name for sh in without_c) if with_c and without_c else ""))
             cfgs = [k for k in ("rules", "rules+ml", "rules+ml+claude_review", "rules+ml+claude_verify")
                     if isinstance(g.get(k), dict)]
-            nice = {"rules": "Rules", "rules+ml": "Rules + ML", "rules+ml+claude_review": "+ Claude review",
-                    "rules+ml+claude_verify": "+ Claude verify"}
+            nice = {"rules": "Rules", "rules+ml": "Rules + ML", "rules+ml+claude_review": "+ Claude (unsure lines)",
+                    "rules+ml+claude_verify": "+ Claude (checks every hit)"}
             fig = go.Figure()
             for metric, col in (("precision", S1), ("recall", S2)):
                 vals = [g[k][metric] for k in cfgs]
@@ -401,8 +416,104 @@ with tabs[5]:
             style(fig, 340, barmode="group", bargap=0.35, bargroupgap=0.08,
                   yaxis=dict(range=[0, 1.12], tickformat=".0%"))
             st.plotly_chart(fig, width="stretch")
-            if not any("claude" in k for k in cfgs):
-                st.caption("Claude columns are empty. Run `python -m pqcmigrate.scan --claude-fill "
-                           "real_code_eval/*/review_sheet.csv` to add them.")
-        except SystemExit as e:
-            st.warning(str(e))
+        if without_c:
+            import os
+            if os.environ.get("ANTHROPIC_API_KEY"):
+                if st.button(f"Add Claude's predictions to {len(without_c)} sheet(s) without them "
+                             "(about 1 minute each, uses your API key)"):
+                    from pqcmigrate.scan import claude_fill
+                    with st.spinner("Asking Claude…"):
+                        claude_fill([str(sh) for sh in without_c])
+                    st.rerun()
+            else:
+                st.caption("Add ANTHROPIC_API_KEY to .env to add Claude's predictions to the remaining sheets.")
+        for sh, n_lab, n in pending:
+            st.info(f"**{sh.parent.name}**: {n_lab} of {n} sample lines labelled. Finish labelling in the "
+                    "**⑦ Real-code scans** tab to include it here.")
+
+# ---------------------------------------------------------------- Real-code scans
+with tabs[6]:
+    st.subheader("Scans of real code")
+    scan_dirs = sorted({p.parent for pat in ("*/scan_summary.json", "*/*/scan_summary.json", "*/*/*/scan_summary.json")
+                        for p in ROOT.glob(pat)}, key=lambda p: p.stat().st_mtime, reverse=True)
+    if not scan_dirs:
+        st.info("No scans yet. Run `python -m pqcmigrate.scan <folder> --out real_code_eval/<name> --eval-sample 30`.")
+    else:
+        pick = st.selectbox("Scan", [str(d.relative_to(ROOT)) for d in scan_dirs])
+        sd = ROOT / pick
+        summ = json.loads((sd / "scan_summary.json").read_text())
+        fnd = pd.DataFrame(json.loads((sd / "findings.json").read_text())) if (sd / "findings.json").exists() \
+            else pd.DataFrame()
+        k = st.columns(4)
+        k[0].metric("Lines checked", summ.get("candidate_lines", "?"), help="Lines a rule matched or that look crypto-related")
+        k[1].metric("Findings", summ.get("findings", len(fnd)))
+        vuln = int(fnd["label"].isin(["RSA", "ECC", "DH"]).sum()) if not fnd.empty else 0
+        k[2].metric("Quantum-vulnerable", vuln)
+        k[3].metric("Claude calls", summ.get("llm_calls", 0))
+        if summ.get("claude_capped"):
+            st.caption("Claude reviewed only part of the lines (cap reached). Raise --max-llm-lines to cover more.")
+
+        if not fnd.empty:
+            c1, c2 = st.columns(2)
+            fam = fnd["label"].value_counts().reindex(["RSA", "ECC", "DH", "SAFE"]).fillna(0).astype(int)
+            fig = go.Figure(go.Bar(x=fam.index, y=fam.values, marker=dict(color=S1, cornerradius=4), text=fam.values,
+                                   textposition="outside", hovertemplate="%{x}: %{y} lines<extra></extra>"))
+            style(fig, 300, bargap=0.45, title=dict(text="Findings by algorithm family", font=dict(color=INK2, size=13)),
+                  yaxis=dict(range=[0, max(1, fam.max()) * 1.2]))
+            c1.plotly_chart(fig, width="stretch")
+            fnd["file"] = fnd["location"].str.rsplit(":", n=1).str[0]
+            top = fnd[fnd["label"].isin(["RSA", "ECC", "DH"])]["file"].value_counts().head(10)[::-1]
+            fig = go.Figure(go.Bar(x=top.values, y=top.index, orientation="h", marker=dict(color=S1, cornerradius=4),
+                                   text=top.values, textposition="outside",
+                                   hovertemplate="%{y}: %{x} findings<extra></extra>"))
+            style(fig, 300, bargap=0.35, title=dict(text="Files with the most vulnerable crypto",
+                                                    font=dict(color=INK2, size=13)),
+                  xaxis=dict(range=[0, max(1, top.max()) * 1.15]))
+            c2.plotly_chart(fig, width="stretch")
+
+            g1, g2 = st.columns(2)
+            sel_l = g1.multiselect("Algorithm family", ["RSA", "ECC", "DH", "SAFE"], key="scan-fam")
+            sel_m = g2.multiselect("Found by", sorted(fnd["method"].unique()), key="scan-method")
+            mask = pd.Series(True, index=fnd.index)
+            if sel_l:
+                mask &= fnd["label"].isin(sel_l)
+            if sel_m:
+                mask &= fnd["method"].isin(sel_m)
+            st.dataframe(fnd[mask][["label", "algorithm", "method", "confidence", "location", "snippet"]],
+                         hide_index=True, width="stretch", height=320)
+            if (sd / "cbom.json").exists():
+                st.download_button("Download CBOM", (sd / "cbom.json").read_bytes(), f"{sd.name}_cbom.json",
+                                   "application/json")
+
+        sheet = sd / "review_sheet.csv"
+        if sheet.exists():
+            st.markdown("**Label the sample** (this is what gives you precision and recall)")
+            st.caption("truth: RSA, ECC or DH if the code really uses it · SAFE for ML-KEM/ML-DSA/AES/HMAC · "
+                       "none for comments, docstrings or non-crypto words. Your edits save to review_sheet.csv.")
+            sdf = pd.read_csv(sheet, dtype=str, keep_default_na=False)
+            n_lab = int((sdf["truth"].str.strip() != "").sum())
+            st.progress(n_lab / max(1, len(sdf)), text=f"{n_lab} of {len(sdf)} labelled")
+            edited = st.data_editor(
+                sdf, hide_index=True, width="stretch", height=420, key=f"edit-{pick}",
+                disabled=[c for c in sdf.columns if c not in ("truth", "note")],
+                column_order=["truth", "snippet", "location", "stratum", "rule", "ml", "claude", "note"],
+                column_config={"truth": st.column_config.SelectboxColumn(
+                    "truth", options=["RSA", "ECC", "DH", "SAFE", "none"], required=False, width="small"),
+                    "snippet": st.column_config.TextColumn("snippet", width="large")})
+            import os
+            if (sdf["claude"].str.strip() == "").all() and os.environ.get("ANTHROPIC_API_KEY"):
+                if st.button("Add Claude's predictions to this sheet"):
+                    from pqcmigrate.scan import claude_fill
+                    with st.spinner("Asking Claude…"):
+                        claude_fill([str(sheet)])
+                    st.rerun()
+            if st.button("Save labels", type="primary"):
+                edited.to_csv(sheet, index=False)
+                st.success("Saved.")
+                st.rerun()
+            if n_lab == len(sdf) and len(sdf):
+                from pqcmigrate.scan import grade
+                g = grade([str(sheet)])
+                rows_ = [{"Method": k, "Precision": v["precision"], "Recall": v["recall"], "F1": v["f1"]}
+                         for k, v in g.items() if isinstance(v, dict) and "precision" in v]
+                st.dataframe(pd.DataFrame(rows_), hide_index=True, width="stretch")

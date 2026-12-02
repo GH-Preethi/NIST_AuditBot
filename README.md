@@ -9,6 +9,22 @@ This is the working model behind Section 6 of the ISM paper. It runs the four st
 | **Migrate** | Builds a phased plan. Phase 1 is hybrid ML-KEM key exchange (FIPS 203), checked against 2030. Phase 2 is ML-DSA (FIPS 204), checked against 2035 (NIST IR 8547). | `migrate.py` |
 | **Govern** | Requires a named human to approve each action and keeps a hash-chained audit log. Also produces a model card organized by the NIST AI RMF functions. | `govern.py` |
 
+## Dashboard
+
+```bash
+streamlit run dashboard.py
+```
+
+This opens in your browser at http://localhost:8501. Pick any run folder in the sidebar, or start a new run from there. You can choose the timeline reading, the number of parallel workstreams, the seed, and whether to use Claude.
+
+The tabs are:
+1. **Discover:** detection accuracy, plus a filterable crypto inventory and a CBOM download.
+2. **Risk score:** a Mosca chart of shelf life against migration time, and the ranked systems.
+3. **Migration plan:** a timeline against the 2030 and 2035 deadlines, plus how many parallel workstreams it would take.
+4. **Approvals:** Claude's briefs, with approve and reject buttons. Each decision is written to `decisions.json` and to the hash-chained audit log.
+5. **Timeline sensitivity:** the GRI 2025 curves and how the results shift with them.
+6. **Evidence for the paper:** results from 10 repeated runs, and from the real-code evaluation.
+
 ## The hybrid AI design
 
 1. **Rules** (regexes and certificate parsing) catch the obvious cases with perfect precision.

@@ -4,3 +4,6 @@ scikit-learn>=1.5
 cryptography>=42
 anthropic>=2.0  # only for --llm
 pytest
+streamlit>=1.45
+plotly>=5.20
+pandas>=2.0

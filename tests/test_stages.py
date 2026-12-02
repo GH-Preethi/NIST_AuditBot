@@ -165,3 +165,10 @@ def test_dotenv_and_globs(tmp_path, monkeypatch):
         (tmp_path / d).mkdir()
         (tmp_path / d / "s.csv").write_text("x")
     assert len(expand_globs([str(tmp_path / "*" / "s.csv")])) == 2
+
+
+def test_locations_use_forward_slashes(tmp_path):
+    (tmp_path / "svc" / "sub").mkdir(parents=True)
+    (tmp_path / "svc" / "sub" / "a.py").write_text("key = rsa.generate_private_key(65537, 2048)\n")
+    f = scan_tree(tmp_path)
+    assert f[0].location == "svc/sub/a.py:1"  # same on Windows, so findings match the ground truth

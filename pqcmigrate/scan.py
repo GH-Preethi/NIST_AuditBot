@@ -59,7 +59,7 @@ def _candidates(root: Path, exclude: set[str]) -> list[tuple[str, str, str | Non
                 continue
             r = rule_label(line)
             if r or _looks_crypto(line):
-                out.append((f"{rel}:{i}", line[:160], r))
+                out.append((f"{rel.as_posix()}:{i}", line[:160], r))
     return out
 
 

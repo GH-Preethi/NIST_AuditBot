@@ -110,7 +110,7 @@ def scan_certificate(path: Path, asset: str) -> list[Finding]:
             label, algo, detail = "DH", "DSA", "DSA"
         else:
             label, algo, detail = "SAFE", type(key).__name__, type(key).__name__
-        out.append(Finding(asset, f"{path}#cert{i}", f"{cert.subject.rfc4514_string()} [{detail}]",
+        out.append(Finding(asset, f"{path.as_posix()}#cert{i}", f"{cert.subject.rfc4514_string()} [{detail}]",
                            label, algo, "signature", "cert", 1.0))
     return out
 
@@ -150,7 +150,7 @@ def scan_tree(root: str | Path, classifier: CryptoLineClassifier | None = None,
             if not line:
                 continue
             n_lines += 1
-            loc = f"{rel}:{n}"
+            loc = f"{rel.as_posix()}:{n}"
             lab = rule_label(line)
             if lab:
                 algo, usage = LABEL_INFO[lab]

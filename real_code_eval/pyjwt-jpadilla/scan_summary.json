@@ -1,0 +1,25 @@
+{
+  "target": "pyjwt-jpadilla",
+  "candidate_lines": 1059,
+  "strata": {
+    "unsure": 484,
+    "ml_neg": 334,
+    "ml_pos": 160,
+    "rule": 81
+  },
+  "findings": 241,
+  "by_label": {
+    "ECC": 138,
+    "RSA": 95,
+    "SAFE": 5,
+    "DH": 3
+  },
+  "by_method": {
+    "ml": 160,
+    "rule": 81
+  },
+  "sent_to_claude": 0,
+  "claude_capped": false,
+  "llm_calls": 0,
+  "eval_sample": 120
+}

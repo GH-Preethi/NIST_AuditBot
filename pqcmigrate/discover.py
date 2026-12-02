@@ -38,8 +38,9 @@ RULES: list[tuple[str, re.Pattern]] = [
     ("DH", re.compile(r"\bDHE?\b|Diffie.?Hellman|dh\.generate_parameters|ffdhe|diffie-hellman-group", re.I)),
 ]
 
-SCAN_EXT = {".py", ".java", ".js", ".ts", ".go", ".c", ".cpp", ".cs", ".rb", ".conf", ".cfg",
-            ".yaml", ".yml", ".json", ".ini", ".toml", ".txt", ".pub", ".properties"}
+SCAN_EXT = {".py", ".java", ".js", ".ts", ".go", ".c", ".h", ".cpp", ".cc", ".cs", ".rb", ".rs", ".php",
+            ".kt", ".swift", ".sh", ".conf", ".cfg", ".yaml", ".yml", ".json", ".ini", ".toml", ".txt",
+            ".pub", ".properties"}
 CERT_EXT = {".pem", ".crt", ".cer"}
 
 
@@ -114,43 +115,66 @@ def scan_certificate(path: Path, asset: str) -> list[Finding]:
     return out
 
 
+DEFAULT_EXCLUDE = {".git", "node_modules", "vendor", "third_party", "__pycache__", ".venv", "venv", "dist", "build"}
+MAX_FILE_BYTES = 1_000_000
+
+
 def scan_tree(root: str | Path, classifier: CryptoLineClassifier | None = None,
-              ml_threshold: float = 0.45, llm=None) -> list[Finding]:
-    """Scan a directory. Each top-level sub-folder is treated as one asset."""
+              ml_threshold: float = 0.45, llm=None, exclude: set[str] | None = None,
+              asset_depth: int = 1, max_llm_lines: int | None = None, stats: dict | None = None) -> list[Finding]:
+    """Scan a directory.
+
+    asset_depth=1: each top-level sub-folder is one asset (synthetic org layout).
+    asset_depth=0: the whole folder is one asset (a single real repository).
+    """
     root = Path(root)
+    exclude = DEFAULT_EXCLUDE if exclude is None else exclude
     findings: list[Finding] = []
-    unsure: list[tuple[str, str, str]] = []
+    candidates: list[tuple[str, str, str]] = []
+    n_files = n_lines = 0
     for path in sorted(root.rglob("*")):
-        if not path.is_file():
-            continue
         rel = path.relative_to(root)
-        asset = rel.parts[0] if len(rel.parts) > 1 else "root"
+        if not path.is_file() or any(part in exclude for part in rel.parts):
+            continue
+        if path.stat().st_size > MAX_FILE_BYTES:
+            continue
+        asset = root.name if asset_depth == 0 else (rel.parts[0] if len(rel.parts) > 1 else "root")
         if path.suffix in CERT_EXT:
             findings.extend(scan_certificate(path, asset))
             continue
         if path.suffix not in SCAN_EXT:
             continue
+        n_files += 1
         for n, line in enumerate(path.read_text(errors="ignore").splitlines(), 1):
             line = line.strip()
             if not line:
                 continue
+            n_lines += 1
             loc = f"{rel}:{n}"
             lab = rule_label(line)
             if lab:
                 algo, usage = LABEL_INFO[lab]
                 findings.append(Finding(asset, loc, line[:160], lab, algo, usage, "rule", 1.0))
             elif classifier and _looks_crypto(line):
-                (pred, conf), = classifier.predict([line])
-                if pred != "none" and conf >= ml_threshold:
-                    algo, usage = LABEL_INFO[pred]
-                    findings.append(Finding(asset, loc, line[:160], pred, algo, usage, "ml", round(conf, 3)))
-                elif conf < ml_threshold:  # classifier unsure either way
-                    unsure.append((asset, loc, line[:160]))
-    if llm and unsure:
-        for asset, loc, line, lab, conf in llm.classify(unsure):
+                candidates.append((asset, loc, line[:160]))
+
+    unsure: list[tuple[str, str, str]] = []
+    if classifier and candidates:
+        for (asset, loc, line), (pred, conf) in zip(candidates, classifier.predict([c[2] for c in candidates])):
+            if pred != "none" and conf >= ml_threshold:
+                algo, usage = LABEL_INFO[pred]
+                findings.append(Finding(asset, loc, line, pred, algo, usage, "ml", round(conf, 3)))
+            elif conf < ml_threshold:  # classifier unsure either way
+                unsure.append((asset, loc, line))
+    sent = unsure[:max_llm_lines] if max_llm_lines is not None else unsure
+    if llm and sent:
+        for asset, loc, line, lab, conf in llm.classify(sent):
             if lab != "none":
                 algo, usage = LABEL_INFO[lab]
                 findings.append(Finding(asset, loc, line, lab, algo, usage, "llm", conf))
+    if stats is not None:
+        stats.update(files=n_files, lines=n_lines, ml_candidates=len(candidates), unsure=len(unsure),
+                     sent_to_llm=len(sent) if llm else 0)
     return findings
 
 

@@ -1,0 +1,24 @@
+{
+  "target": "jwt-golang-jwt",
+  "candidate_lines": 760,
+  "strata": {
+    "ml_neg": 304,
+    "unsure": 247,
+    "rule": 135,
+    "ml_pos": 74
+  },
+  "findings": 209,
+  "by_label": {
+    "RSA": 69,
+    "ECC": 138,
+    "SAFE": 2
+  },
+  "by_method": {
+    "rule": 135,
+    "ml": 74
+  },
+  "sent_to_claude": 0,
+  "claude_capped": false,
+  "llm_calls": 0,
+  "eval_sample": 120
+}

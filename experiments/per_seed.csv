@@ -1,0 +1,11 @@
+seed,Discover: rules-only recall,Discover: rules+ML recall,Discover: rules+ML precision,Discover: classifier held-out accuracy,"Score: migration-time MAE, model (years)","Score: migration-time MAE, median baseline (years)",Score: P90 coverage,"Score: precision@k, AI","Score: precision@k, shelf life only","Score: precision@k, random","Score: Spearman, AI","Score: Spearman, shelf life only",Migrate: phase-1 actions missing 2030 (3 workstreams),Migrate: phase-1 actions missing 2030 (50 workstreams),Migrate: phase-1 actions total,"Timeline: assets P>=0.5, optimistic","Timeline: assets P>=0.5, midpoint","Timeline: assets P>=0.5, pessimistic","Timeline: retention flags, midpoint"
+1,0.641,0.869,1.0,0.753,0.891,1.891,0.88,0.942,0.75,0.433,0.958,0.527,84,54,84,65,54,50,43
+2,0.606,0.868,1.0,0.81,0.971,2.052,0.86,0.978,0.696,0.383,0.974,0.476,77,47,77,55,49,42,39
+3,0.614,0.878,1.0,0.853,0.859,1.811,0.85,0.953,0.651,0.356,0.962,0.352,68,40,71,55,48,39,30
+4,0.591,0.844,1.0,0.833,0.813,1.849,0.895,0.98,0.64,0.415,0.98,0.421,79,48,82,57,52,45,36
+5,0.62,0.869,1.0,0.823,0.843,1.894,0.87,0.955,0.659,0.37,0.951,0.42,78,44,80,54,49,40,30
+6,0.583,0.864,1.0,0.78,0.844,1.855,0.905,0.963,0.685,0.443,0.985,0.526,85,54,86,61,57,50,42
+7,0.604,0.857,1.0,0.847,0.963,2.002,0.83,0.963,0.685,0.448,0.973,0.48,76,49,77,60,54,47,38
+8,0.603,0.859,1.0,0.717,0.932,1.995,0.835,0.965,0.754,0.474,0.989,0.615,90,61,91,67,62,48,43
+9,0.618,0.89,1.0,0.87,0.947,2.036,0.845,0.933,0.667,0.374,0.98,0.366,80,55,82,50,45,40,31
+10,0.581,0.839,1.0,0.853,0.776,1.864,0.87,0.961,0.667,0.426,0.976,0.392,77,47,78,61,57,45,37

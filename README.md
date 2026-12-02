@@ -46,3 +46,41 @@ The run writes these files to `results/`: `report.md`, `evaluation.json`, `score
 * **The ranking evaluation measures robustness.** The "true" ranking uses the same Mosca scoring with the true algorithms and true *y*. So the comparison shows how much the AI's discovery and estimation errors change priorities. It does not validate Mosca's inequality itself.
 * **IR 8547 dates come from the initial public draft.**
 * **Claude's perfect detection score is optimistic.** The synthetic code is clean and unambiguous. Real codebases (wrapped libraries, vendor binaries, protocol negotiation set at runtime) will score lower, and the paper's "where AI fails" discussion (6e) should say so.
+
+## Real-code evaluation (`python -m pqcmigrate.scan`)
+
+The Discover stage was run on three open-source projects that use RSA, ECC and DH. Tests, docs and demos were excluded. The exact commits are in `real_code_eval/sources.txt`.
+
+| Project | Language | What it does |
+|---|---|---|
+| golang-jwt/jwt | Go | JWT signing (RS*, PS*, ES*, EdDSA, HMAC) |
+| jpadilla/pyjwt | Python | JWT signing |
+| paramiko/paramiko | Python | SSH, including DH, ECDH and hybrid ML-KEM-768 + X25519 key exchange |
+
+**Method.** Every line a rule matched, or that looked crypto-related, was put into one of four strata:
+
+* `rule`: a rule matched the line.
+* `ml_pos`: the classifier flagged the line.
+* `unsure`: the classifier's confidence was low.
+* `ml_neg`: the classifier said "none" with confidence.
+
+30 random lines per stratum per project (360 in total) were hand-labelled using the definition at the top of `scan.py`: a line counts only if code or configuration actually names or uses the algorithm, so mentions in comments and docstrings count as "none". Results are weighted by stratum size, so they estimate performance on every candidate line, not just the sample.
+
+**Who labelled.** The labels in `real_code_eval/*/review_sheet.csv` were produced by Claude (Claude Code, the assistant that built this tool), not by an independent human. Spot-check them, and change any you disagree with, before citing the numbers. Then re-grade:
+
+```bash
+python -m pqcmigrate.scan --grade real_code_eval/*/review_sheet.csv
+```
+
+To add Claude's predictions to the sheets (needs `ANTHROPIC_API_KEY`), run:
+
+```bash
+python -m pqcmigrate.scan --claude-fill real_code_eval/*/review_sheet.csv
+python -m pqcmigrate.scan --grade real_code_eval/*/review_sheet.csv
+```
+
+To scan your own folder, run `python -m pqcmigrate.scan path/to/code --out scans/mycode --exclude tests,docs`.
+
+## Repeated synthetic runs (`python -m pqcmigrate.experiments`)
+
+`python -m pqcmigrate.experiments --seeds 10` re-runs the synthetic study with 10 different random seeds. It writes mean, 95% confidence interval, SD and range for each metric to `experiments/summary.md`. It runs offline, without Claude.

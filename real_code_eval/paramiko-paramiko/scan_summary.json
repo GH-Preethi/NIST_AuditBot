@@ -1,0 +1,25 @@
+{
+  "target": "paramiko-paramiko",
+  "candidate_lines": 3317,
+  "strata": {
+    "unsure": 1421,
+    "ml_neg": 1402,
+    "ml_pos": 201,
+    "rule": 293
+  },
+  "findings": 494,
+  "by_label": {
+    "ECC": 217,
+    "RSA": 187,
+    "DH": 47,
+    "SAFE": 43
+  },
+  "by_method": {
+    "ml": 201,
+    "rule": 293
+  },
+  "sent_to_claude": 0,
+  "claude_capped": false,
+  "llm_calls": 0,
+  "eval_sample": 120
+}

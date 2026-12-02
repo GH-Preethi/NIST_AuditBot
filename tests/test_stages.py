@@ -121,3 +121,33 @@ def test_end_to_end(tmp_path):
     for f in ("cbom.json", "scores.csv", "migration_plan.csv", "model_card.json", "report.md"):
         assert (tmp_path / "out" / f).exists()
     assert AuditLog.verify(tmp_path / "out" / "audit_log.jsonl")
+
+
+def test_real_scan_sheet_and_grade(tmp_path):
+    import csv as _csv
+
+    from pqcmigrate.scan import grade, scan
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "app.py").write_text(
+        "from cryptography.hazmat.primitives.asymmetric import rsa\n"
+        "key = rsa.generate_private_key(65537, 2048)\n"
+        "# RSA is mentioned in this comment only\n"
+        "signing_key = load_signing_key(path)\n"
+        "total = price * qty\n")
+    summary = scan(str(repo), str(tmp_path / "out"), use_llm=False, exclude=set(), max_llm_lines=10,
+                   eval_sample=10)
+    assert summary["eval_sample"] >= 3
+    sheet = tmp_path / "out" / "review_sheet.csv"
+    rows = list(_csv.DictReader(open(sheet)))
+    for r in rows:
+        r["truth"] = "RSA" if "rsa." in r["snippet"] or "import rsa" in r["snippet"] else "none"
+    with open(sheet, "w", newline="") as fh:
+        w = _csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    g = grade([str(sheet)])
+    assert g["rules"]["recall"] == 1.0
+    assert g["rules"]["precision"] < 1.0  # the comment is a false alarm for rules
+    assert "not run" in g["rules+ml+claude_verify"]

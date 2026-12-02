@@ -133,6 +133,10 @@ st.sidebar.caption(f"Timeline: GRI 2025 **{tl.get('scenario', '?')}** · "
                    f"Claude: **{'on' if m.get('llm_review_calls') else 'off'}** · "
                    f"Parallel workstreams: **{m['plan'].get('parallel_capacity')}**")
 st.sidebar.caption("All results come from a seeded synthetic organisation unless the page says otherwise.")
+_scans = sorted({p.parent.name for pat in ("*/scan_summary.json", "*/*/scan_summary.json") for p in ROOT.glob(pat)})
+st.sidebar.markdown("**Real-code scans**")
+st.sidebar.caption(("Open tab ⑦ to view: " + ", ".join(_scans)) if _scans else
+                   "None yet. A scan shows up here after `python -m pqcmigrate.scan` finishes.")
 
 # ---------------------------------------------------------------- header + KPIs
 

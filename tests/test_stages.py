@@ -172,3 +172,42 @@ def test_locations_use_forward_slashes(tmp_path):
     (tmp_path / "svc" / "sub" / "a.py").write_text("key = rsa.generate_private_key(65537, 2048)\n")
     f = scan_tree(tmp_path)
     assert f[0].location == "svc/sub/a.py:1"  # same on Windows, so findings match the ground truth
+
+
+def test_real_scan_with_claude_path(tmp_path, monkeypatch):
+    """Exercise the Claude branch of the scanner with a fake reviewer (no network)."""
+    import csv as _csv
+
+    from pqcmigrate import llm as _llm
+    from pqcmigrate.scan import grade, scan
+
+    class FakeReviewer:
+        def __init__(self, *a, **k):
+            self.calls = 0
+
+        def classify(self, items):
+            self.calls += 1
+            for asset, loc, line in items:
+                yield asset, loc, line, ("RSA" if "rsa." in line else "none"), 0.9
+
+    monkeypatch.setattr(_llm, "ClaudeReviewer", FakeReviewer)
+    repo = tmp_path / "repo"
+    (repo / "pkg").mkdir(parents=True)
+    (repo / "pkg" / "app.py").write_text(
+        "key = rsa.generate_private_key(65537, 2048)\n# RSA mentioned in a comment\n"
+        "signing_key = load_signing_key(path)\nexchange_rate = 1.2\n")
+    summary = scan(str(repo), str(tmp_path / "out"), use_llm=True, exclude=set(), max_llm_lines=50, eval_sample=10)
+    assert summary["llm_calls"] >= 1
+    sheet = tmp_path / "out" / "review_sheet.csv"
+    rows = list(_csv.DictReader(open(sheet)))
+    assert all(r["claude"] for r in rows)
+    for r in rows:
+        r["truth"] = "RSA" if "rsa." in r["snippet"] else "none"
+    with open(sheet, "w", newline="") as fh:
+        w = _csv.DictWriter(fh, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    g = grade([str(sheet)])
+    assert g["rules+ml+claude_verify"]["precision"] == 1.0
+    findings = json.loads((tmp_path / "out" / "findings.json").read_text())
+    assert [f["location"] for f in findings] == ["pkg/app.py:1"]  # the comment hit was dropped by Claude

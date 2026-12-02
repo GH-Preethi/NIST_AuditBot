@@ -146,7 +146,7 @@ def scan(root: str, out: str, use_llm: bool, exclude: set[str], max_llm_lines: i
             s["claude"] = s.get("claude") or lookup.get(s["location"], "")
         with (out_p / "review_sheet.csv").open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=["location", "stratum", "weight", "rule", "ml", "ml_conf", "claude",
-                                               "snippet", "truth", "note"])
+                                               "snippet", "truth", "note"], extrasaction="ignore")
             w.writeheader()
             for s in sample:
                 w.writerow({**s, "truth": "", "note": ""})

@@ -279,6 +279,8 @@ def main():
     ap.add_argument("--no-llm", action="store_true", help="skip the Claude layer even if a key is set")
     ap.add_argument("--briefs", type=int, default=10, help="Claude approval briefs to write (top phase-1 actions)")
     a = ap.parse_args()
+    from . import load_dotenv
+    load_dotenv()
     from .llm import credentials_available
     use_llm = not a.no_llm and credentials_available()
     if not a.no_llm and not use_llm:

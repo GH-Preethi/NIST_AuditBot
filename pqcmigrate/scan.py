@@ -248,11 +248,14 @@ def main():
                     help="add Claude's prediction to existing review sheets")
     ap.add_argument("--grade", nargs="+", metavar="REVIEW_SHEET", help="grade filled-in review sheets")
     a = ap.parse_args()
+    from . import load_dotenv
+    load_dotenv()
+    from . import expand_globs
     if a.claude_fill:
-        claude_fill(a.claude_fill)
+        claude_fill(expand_globs(a.claude_fill))
         return
     if a.grade:
-        print(json.dumps(grade(a.grade), indent=2))
+        print(json.dumps(grade(expand_globs(a.grade)), indent=2))
         return
     if not a.path:
         ap.error("give a folder to scan, or --grade")

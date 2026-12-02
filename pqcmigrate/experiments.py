@@ -59,6 +59,8 @@ def main():
     ap.add_argument("--assets", type=int, default=120)
     ap.add_argument("--out", default="experiments")
     a = ap.parse_args()
+    from . import load_dotenv
+    load_dotenv()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 

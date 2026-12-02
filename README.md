@@ -25,8 +25,7 @@ This is the working model behind Section 6 of the ISM paper. It runs the four st
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env          # put your key in .env (never commit it)
-set -a; source .env; set +a
+cp .env.example .env          # put your key in .env (never commit it); the app reads it automatically
 python -m pqcmigrate.pipeline --out results            # rules + ML + Claude
 python -m pqcmigrate.pipeline --out results --no-llm   # offline, classic ML only
 python -m pytest -q                                    # 15 tests, offline (Claude is mocked)

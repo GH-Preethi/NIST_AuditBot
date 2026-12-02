@@ -151,3 +151,17 @@ def test_real_scan_sheet_and_grade(tmp_path):
     assert g["rules"]["recall"] == 1.0
     assert g["rules"]["precision"] < 1.0  # the comment is a false alarm for rules
     assert "not run" in g["rules+ml+claude_verify"]
+
+
+def test_dotenv_and_globs(tmp_path, monkeypatch):
+    from pqcmigrate import expand_globs, load_dotenv
+
+    (tmp_path / ".env").write_text('# comment\nANTHROPIC_API_KEY="abc123"\n')
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    load_dotenv(str(tmp_path / ".env"))
+    import os
+    assert os.environ["ANTHROPIC_API_KEY"] == "abc123"
+    for d in ("a", "b"):
+        (tmp_path / d).mkdir()
+        (tmp_path / d / "s.csv").write_text("x")
+    assert len(expand_globs([str(tmp_path / "*" / "s.csv")])) == 2
